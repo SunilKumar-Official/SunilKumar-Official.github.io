@@ -37,9 +37,9 @@ class GeneratePagesTests(unittest.TestCase):
         self.assertIn('<link rel="stylesheet" href="/assets/site.css">', home)
         self.assertIn('href="/about/"', home)         # nav link present
         self.assertIn('<body class="home">', home)    # Home gets the full-bleed hero layout
-        self.assertIn("I turn<br>data into<br>decisions.", home)  # content fragment included
+        self.assertIn("I didn&rsquo;t<br>start in<br>data.", home)  # content fragment included
         self.assertIn("Business Analysis &middot; BI &middot; Data Engineering", home)
-        self.assertIn("Explore projects", home)
+        self.assertIn("Read the story", home)
         self.assertIn("Insight, engineered.", home)
         self.assertIn("Sunil Kumar", home)             # wordmark present
         # Home is reached through the wordmark, so no primary nav item is marked active.
@@ -113,7 +113,7 @@ class GeneratePagesTests(unittest.TestCase):
             page = self.page(route)
             self.assertIn('href="/assets/site.css"', page)
             # no leftover single-page hash links (the skip link's #main is the one allowed anchor)
-            self.assertEqual([h for h in __import__("re").findall(r'href="(#[^"]*)"', page) if h != "#main"], [])
+            self.assertEqual([h for h in __import__("re").findall(r'href="(#[^"]*)"', page) if h != "#main" and f'id="{h[1:]}"' not in page], [])
 
     def test_every_page_has_a_self_canonical_and_person_json_ld(self):
         import json, re
@@ -139,8 +139,8 @@ class GeneratePagesTests(unittest.TestCase):
 
     def test_experience_titles_match_the_resume_wording(self):
         home = self.page("")
-        self.assertIn("<h3>Associate Real Time Analyst</h3>", home)
-        self.assertIn("<h3>Business Intelligence Analyst</h3>", home)
+        self.assertIn("Real-time analyst", home)
+        self.assertIn("Business intelligence", home)
         self.assertIn("Associate Real Time Analyst", self.page("experience"))
         self.assertNotIn("Workforce Management Analyst", home)
 
@@ -179,6 +179,13 @@ class GeneratePagesTests(unittest.TestCase):
                      "linkedin.com/in/sunilkumar-kannan", "github.com/SunilKumar-Official",
                      'href="/assets/Sunil-Kumar-Resume.pdf"'):
             self.assertIn(href, menu)
+
+    def test_story_and_case_studies_link_to_each_other(self):
+        home = self.page("")
+        for slug, (anchor, _) in generate_pages.CHAPTERS.items():
+            self.assertIn(f'href="/projects/{slug}/"', home)
+            self.assertIn(f'id="{anchor}"', home)
+            self.assertIn(f'href="/#{anchor}"', self.page(f"projects/{slug}"))
 
     def test_body_class_marks_home_and_each_section(self):
         self.assertEqual(generate_pages.body_class(""), "home")

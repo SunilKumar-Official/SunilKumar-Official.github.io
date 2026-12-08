@@ -399,3 +399,20 @@ body.home .site-head{position:absolute;left:0;right:0;top:0}
 .hero-open,.open-to{font-size:15px;line-height:1.5;color:var(--white);margin:18px 0 0}
 .open-to{max-width:34em;margin-bottom:28px}
 .hero-open{max-width:400px}
+
+/* home: the career story */
+.story .chapters{position:sticky;top:0;z-index:5;display:flex;overflow-x:auto;background:var(--stage);border-bottom:1px solid var(--line)}
+.story .chapters a{flex:1;white-space:nowrap;padding:14px 10px;font-size:12px;letter-spacing:.08em;color:var(--mid);border-bottom:2px solid transparent}
+.story .chapters a.on{color:var(--white);border-color:var(--accent)}
+.story .ch{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;padding:80px 0;border-bottom:1px solid var(--line);scroll-margin-top:48px}
+.story .when{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.story .when b{display:block;font:700 44px var(--serif);color:var(--accent);letter-spacing:0}
+.story .t{max-width:760px}.story .t h2{font:700 clamp(28px,3.4vw,42px)/1.15 var(--serif);color:var(--white);margin-bottom:18px}
+.story .t h3{color:var(--white);font-size:18px;font-weight:600;margin-top:28px}.story .t p+p{margin-top:14px}
+.story .t p.pull{margin-top:28px;border-left:2px solid var(--accent);padding-left:18px;color:var(--white);font-size:20px;font-style:italic}
+.story .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px}.story .strip img{display:block;width:100%;height:auto}
+.story .ev{margin-top:34px}.story .ev .lbl{margin-bottom:8px}
+.story .ev a{display:grid;grid-template-columns:1fr 1fr 20px;gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.story .ev strong{color:var(--white);font-weight:600}.story .ev a:hover strong{color:var(--accent)}
+.cs-hdr .chapter-link{grid-column:1/13;margin-top:18px;font-size:13px;letter-spacing:.08em;color:var(--mid)}
+@media (max-width:760px){.story .ch{grid-template-columns:minmax(0,1fr);gap:14px;padding:52px 0}.story .ev a{grid-template-columns:minmax(0,1fr) 20px}.story .ev a span{grid-row:2}.story .strip{grid-template-columns:1fr 1fr}}

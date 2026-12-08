@@ -50,6 +50,17 @@ PAGES = [
      "Case study: testing whether a small model could learn human quality review judgments, and recommending against it."),
 ]
 
+# Which chapter of the home-page story each case study supports.
+CHAPTERS = {
+    "customer-support-data-platform": ("why", "Asking why"),
+    "conversation-intelligence-platform": ("why", "Asking why"),
+    "workforce-planning-platform": ("time", "Giving time back"),
+    "kpi-scoring-pipeline": ("time", "Giving time back"),
+    "small-model-quality-review": ("judgement", "What I tried"),
+    "daily-kpi-email-report": ("judgement", "What I tried"),
+    "data-quality-checks-pipeline": ("judgement", "What I tried"),
+}
+
 # Primary navigation. Home is reached through the wordmark, so it is not listed here.
 NAV_ITEMS = [
     ("about", "About"),
@@ -97,6 +108,10 @@ SITE = "https://sunilkumar-official.github.io/"
 
 def render(shell, footer, route, fragment, title, description, noindex=False):
     content = read(CONTENT / fragment)
+    chapter = CHAPTERS.get(route.removeprefix("projects/"))
+    if chapter:
+        link = f'<a class="chapter-link" href="/#{chapter[0]}">&larr; Part of my story: {chapter[1]}</a>'
+        content = content.replace("</header>", link + "</header>", 1)
     url = f"{SITE}{route}/" if route else SITE
     page = (
         shell
