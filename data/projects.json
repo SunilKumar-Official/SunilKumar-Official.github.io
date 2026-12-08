@@ -1,5 +1,33 @@
 [
   {
+    "title": "Workforce Management Platform",
+    "type": "Workforce management",
+    "short": "A workforce management demo on synthetic data, plus a forecasting service in production.",
+    "desc": "An end-to-end workforce management demo on synthetic data, and a separate forecasting service that is live in production.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "React",
+      "LightGBM"
+    ],
+    "role": "Designed and built",
+    "outcome": "Forecasting service live in production"
+  },
+  {
+    "title": "Daily KPI Email Report",
+    "type": "Reporting automation",
+    "short": "A designed and built daily performance report, ready to email.",
+    "desc": "A daily contact-centre performance report: pulls the numbers, builds the charts and produces an email, with no manual assembly. Not rolled out.",
+    "stack": [
+      "Python",
+      "SQL",
+      "matplotlib",
+      "Jinja2"
+    ],
+    "role": "Designed and built",
+    "outcome": "One command from raw logs to finished report"
+  },
+  {
     "title": "KPI Scoring Pipeline",
     "type": "Automation",
     "short": "Automated monthly KPI scoring for 100+ employees, replacing a manual process.",
@@ -10,7 +38,7 @@
       "Redshift",
       "pandas"
     ],
-    "role": "Built and automated",
+    "role": "Designed and built",
     "outcome": "Replaced a manual monthly process"
   },
   {
@@ -25,5 +53,30 @@
     ],
     "role": "Built",
     "outcome": "Clean datasets, with failures caught early"
+  },
+  {
+    "title": "Data Quality Checks Pipeline",
+    "type": "Data quality",
+    "short": "Config-driven data quality checks with a stored history of results.",
+    "desc": "A personal project: rules in a config file drive five kinds of data quality check, with results stored and reported. Written for PostgreSQL, tested on SQLite only.",
+    "stack": [
+      "Python",
+      "SQLAlchemy",
+      "YAML"
+    ],
+    "role": "Designed and built",
+    "outcome": "End-to-end test passes on SQLite"
+  },
+  {
+    "title": "Testing a Small Model for Quality Review",
+    "type": "Model evaluation",
+    "short": "A go or no-go test of a small model for quality review, ending in a recommendation against.",
+    "desc": "A proof of concept testing whether a small open-source model could learn human reviewers' judgment of empathy. It could not, and I recommended against the approach.",
+    "stack": [
+      "Python",
+      "Laya"
+    ],
+    "role": "Designed and ran the experiment",
+    "outcome": "Recommended against the approach"
   }
 ]

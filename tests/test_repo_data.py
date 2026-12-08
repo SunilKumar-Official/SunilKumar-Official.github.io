@@ -10,15 +10,15 @@ class RepoDataTests(unittest.TestCase):
         errors, _warnings = check.run_checks(common.Paths())
         self.assertEqual(errors, [])
 
-    def test_there_are_two_projects(self):
+    def test_there_are_six_projects(self):
         # Was 5 until the Conversation Intelligence Platform round: "AI Quality-Review
         # Evaluation" was an earlier, thinner description of that same work and was
         # removed once the full case study replaced it, to avoid the two pages
         # contradicting each other (one said the model wasn't rolled out, the other
         # says it went to production).
-        # Daily KPI Email Report and Call Volume Forecasting were hidden on 2026-10-16
-        # until they get case studies; restore them from git history (data/projects.json).
-        self.assertEqual(len(common.load_json(common.Paths().projects, [])), 2)
+        # Call Volume Forecasting was hidden on 2026-10-16
+        # until it gets a case study; restore it from git history (data/projects.json).
+        self.assertEqual(len(common.load_json(common.Paths().projects, [])), 6)
 
 
 if __name__ == "__main__":

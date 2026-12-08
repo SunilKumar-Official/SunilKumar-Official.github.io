@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data Quality Checks Pipeline | Sunil Kumar</title>
+<meta name="description" content="Case study: a personal project running config-driven data quality checks, tested on SQLite.">
+<link rel="canonical" href="https://sunilkumar-official.github.io/projects/data-quality-checks-pipeline/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Data Quality Checks Pipeline | Sunil Kumar">
+<meta property="og:description" content="Case study: a personal project running config-driven data quality checks, tested on SQLite.">
+<meta property="og:url" content="https://sunilkumar-official.github.io/projects/data-quality-checks-pipeline/">
+<meta property="og:image" content="https://sunilkumar-official.github.io/assets/og-image.png?v=6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sunil Kumar, Business Intelligence Specialist">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png?v=3" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/playfair-display-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sunil Kumar","jobTitle":"Business Intelligence & Data Solutions Specialist","url":"https://sunilkumar-official.github.io/","sameAs":["https://www.linkedin.com/in/sunilkumar-kannan","https://github.com/SunilKumar-Official"]}</script>
+</head>
+<body class="page-projects">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="rail" aria-label="Page indicator">
+  <a href="/" data-label="Home" tabindex="-1" aria-hidden="true"><i></i></a>
+  <a href="/about/" data-label="About" tabindex="-1" aria-hidden="true"><i></i></a>
+  <a href="/experience/" data-label="Experience" tabindex="-1" aria-hidden="true"><i></i></a>
+  <a href="/projects/" class="on" data-label="Projects" tabindex="-1" aria-hidden="true"><i></i></a>
+  <a href="/contact/" data-label="Contact" tabindex="-1" aria-hidden="true"><i></i></a>
+</nav>
+<div class="rail-label" aria-hidden="true"><span>Portfolio</span></div>
+<header class="site-head">
+  <a class="mark" href="/">Sunil Kumar</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="/about/">About</a>
+    <a href="/experience/">Experience</a>
+    <a href="/projects/" class="on" aria-current="page">Projects</a>
+    <a href="/contact/">Contact</a>
+  </nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+</header>
+<div class="menu-sheet" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="/">Home</a>
+    <a href="/about/">About</a>
+    <a href="/experience/">Experience</a>
+    <a href="/projects/" class="on" aria-current="page">Projects</a>
+    <a href="/contact/">Contact</a>
+  </nav>
+  <div class="sub">
+    <a href="https://www.linkedin.com/in/sunilkumar-kannan" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/SunilKumar-Official" target="_blank" rel="noopener">GitHub</a>
+    <a href="/assets/Sunil-Kumar-Resume.pdf" download>Resume (PDF)</a>
+  </div>
+</div>
+<main class="page" id="main">
+<article class="case-study">
+<div class="wrap">
+<header class="cs-hdr"><div class="lbl">Case study<u></u>Data quality</div><h1>Data Quality Checks Pipeline</h1><p class="lede">Bad data rarely announces itself. I wrote a small pipeline where <b>the rules live in a config file</b>, every result is kept, and a serious failure stops the job.</p></header>
+<div class="facts"><div><strong>5</strong><span>check types: completeness, uniqueness, validity, freshness, volume</span></div><div><strong>3</strong><span>severity levels: warn, fail, critical</span></div><div><strong>3</strong><span>exit codes, so a scheduler can react</span></div><div><strong>12</strong><span>assertions in an end-to-end test on dirty data</span></div></div>
+<dl class="par cs-summary"><div><dt>Problem</dt><dd>Missing values, duplicates and stalled loads can sit unnoticed in a database, and a script that only prints its findings leaves no history.</dd></div><div><dt>My role</dt><dd>My own project, written outside work: the design, the code and its end-to-end test.</dd></div><div class="res"><dt>Result</dt><dd>The end-to-end test passes on SQLite with deliberately dirty data. It is written for PostgreSQL but has not been tested on it.</dd></div><div><dt>Stack</dt><dd>Python, SQLAlchemy, YAML, Click, PostgreSQL (target), SQLite (tests)</dd></div></dl>
+<div class="cs-body">
+<section class="sec"><h2>Business problem</h2><div class="t">
+<p>A table can be wrong in quiet ways: a required field is empty, a key appears twice, a status is not one of the allowed values, or an upstream load simply stops. Checking by hand does not scale, and one-off scripts leave no record of what was checked or when.</p>
+</div></section>
+<section class="sec"><h2>My contribution</h2><div class="t">
+<p>I wrote the whole pipeline: the rule file format and its validation, the five checks, result storage, console and HTML reports, an optional Slack alert, the command line and the test.</p>
+</div></section>
+<section class="sec"><h2>Data &amp; tools</h2><div class="t">
+<p>Python with SQLAlchemy for database access, YAML for the rules, Click for the command line. It is designed for PostgreSQL; the test uses a temporary SQLite database.</p>
+</div></section>
+<section class="sec"><h2>Scope &amp; scale</h2><div class="t">
+<p>A command-line job, not a service, meant to be run by whatever already schedules jobs. Each rule names a table, a check, its threshold and its severity.</p>
+</div></section>
+<section class="sec"><h2>Approach</h2><div class="t">
+<p>The main decision was to treat rules as data. Adding or changing a check means editing the config file, and its version history shows which policy was in force.</p>
+  <ul>
+    <li><b>Checks:</b> null rates, duplicate keys, allowed values, number ranges and formats, how old the newest row is, and row counts that move too far.</li>
+    <li><b>Moving baseline:</b> the volume check compares today's row count with the table's own recent history, so there is no fixed number to keep updating.</li>
+    <li><b>One result shape:</b> every check returns the same kind of record, so storage, reports and alerts do not care which check produced it.</li>
+    <li><b>History:</b> each run is logged and its results are added to the database, so past failures can be queried.</li>
+    <li><b>Severity:</b> a warning appears in the report without failing the job; a failure or critical result makes it exit with an error.</li>
+    <li><b>Secrets:</b> the connection string and alert address can be read from environment variables, keeping them out of the rule file.</li>
+  </ul>
+</div></section>
+<section class="sec"><h2>Outcome</h2><div class="t">
+<p>A working pipeline whose end-to-end test seeds a throwaway database with missing values, duplicates, a badly formatted email, out-of-range values and stale timestamps, then confirms the checks report them.</p>
+</div></section>
+<section class="sec"><h2>Evidence</h2><div class="t">
+<p>The details above come from the project's code and test. The repository is private, so no code is linked here.</p>
+</div></section>
+<section class="sec"><h2>Limitations &amp; what's next</h2><div class="t">
+<p>Only SQLite has been tested, so the PostgreSQL-specific parts are unproven and running it there is the next step. The test covers the volume check on a normal day, not on an anomaly. Later additions could include detecting schema changes and checking references between tables.</p>
+</div></section>
+</div>
+<div class="next"><div><div class="lbl">Next case study</div><a class="big" href="/projects/conversation-intelligence-platform/">Conversation Intelligence Platform</a></div><a class="btn" href="/projects/">&larr; All projects</a></div>
+</div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-meta">&copy; Sunil Kumar</div>
+  <div class="footer-links">
+    <a href="/assets/Sunil-Kumar-Resume.pdf" download>Resume</a>
+  </div>
+</footer>
+<script src="/assets/swipe.js" defer></script>
+<script>
+(function(){
+  var btn = document.querySelector('.menu-btn'), sheet = document.getElementById('menu');
+  if (!btn || !sheet) return;
+  function setOpen(open){
+    sheet.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) { var first = sheet.querySelector('a'); if (first) first.focus(); } else { btn.focus(); }
+  }
+  btn.addEventListener('click', function(){ setOpen(sheet.hidden); });
+  sheet.addEventListener('click', function(e){ if (e.target.closest('a')) { sheet.hidden = true; btn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; } });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !sheet.hidden) setOpen(false); });
+  window.addEventListener('resize', function(){ if (window.innerWidth > 1024 && !sheet.hidden) setOpen(false); });
+})();
+</script>
+</body>
+</html>

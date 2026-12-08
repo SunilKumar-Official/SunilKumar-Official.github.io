@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily KPI Email Report | Sunil Kumar</title>
+<meta name="description" content="Case study: a daily contact-centre KPI report built from status and call logs and delivered as an email.">
+<link rel="canonical" href="https://sunilkumar-official.github.io/projects/daily-kpi-email-report/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Daily KPI Email Report | Sunil Kumar">
+<meta property="og:description" content="Case study: a daily contact-centre KPI report built from status and call logs and delivered as an email.">
+<meta property="og:url" content="https://sunilkumar-official.github.io/projects/daily-kpi-email-report/">
+<meta property="og:image" content="https://sunilkumar-official.github.io/assets/og-image.png?v=6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sunil Kumar, Business Intelligence Specialist">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png?v=3" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/playfair-display-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sunil Kumar","jobTitle":"Business Intelligence & Data Solutions Specialist","url":"https://sunilkumar-official.github.io/","sameAs":["https://www.linkedin.com/in/sunilkumar-kannan","https://github.com/SunilKumar-Official"]}</script>
+</head>
+<body class="page-projects">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="rail" aria-label="Page indicator">
+  <a href="/" data-label="Home" tabindex="-1" aria-hidden="true"><i></i></a>
+  <a href="/about/" data-label="About" tabindex="-1" aria-hidden="true"><i></i></a>
+  <a href="/experience/" data-label="Experience" tabindex="-1" aria-hidden="true"><i></i></a>
+  <a href="/projects/" class="on" data-label="Projects" tabindex="-1" aria-hidden="true"><i></i></a>
+  <a href="/contact/" data-label="Contact" tabindex="-1" aria-hidden="true"><i></i></a>
+</nav>
+<div class="rail-label" aria-hidden="true"><span>Portfolio</span></div>
+<header class="site-head">
+  <a class="mark" href="/">Sunil Kumar</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="/about/">About</a>
+    <a href="/experience/">Experience</a>
+    <a href="/projects/" class="on" aria-current="page">Projects</a>
+    <a href="/contact/">Contact</a>
+  </nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+</header>
+<div class="menu-sheet" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="/">Home</a>
+    <a href="/about/">About</a>
+    <a href="/experience/">Experience</a>
+    <a href="/projects/" class="on" aria-current="page">Projects</a>
+    <a href="/contact/">Contact</a>
+  </nav>
+  <div class="sub">
+    <a href="https://www.linkedin.com/in/sunilkumar-kannan" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/SunilKumar-Official" target="_blank" rel="noopener">GitHub</a>
+    <a href="/assets/Sunil-Kumar-Resume.pdf" download>Resume (PDF)</a>
+  </div>
+</div>
+<main class="page" id="main">
+<article class="case-study">
+<div class="wrap">
+<header class="cs-hdr"><div class="lbl">Case study<u></u>Reporting automation</div><h1>Daily KPI Email Report</h1><p class="lede">Managers need to know how yesterday went, but the raw data only says what happened, not how well. I designed and built <b>one daily email</b> that works it out and shows where to look first.</p></header>
+<div class="facts"><div><strong>6</strong><span>contact-centre KPIs, each with a written formula</span></div><div><strong>2</strong><span>hourly charts: call volume and a performance heatmap</span></div><div><strong>2</strong><span>breakdown tables: by queue and by country</span></div><div><strong>150+</strong><span>automated tests</span></div></div>
+<dl class="par cs-summary"><div><dt>Problem</dt><dd>A manager needs a quick, reliable read on yesterday, but the source data is a stream of status changes and call records, with no ready-made measures.</dd></div><div><dt>My role</dt><dd>I designed the report and built all of it: queries, calculations, charts, written highlights, the email and its tests.</dd></div><div class="res"><dt>Result</dt><dd>One command turns a day of real data into a finished report, run locally. It has not been rolled out.</dd></div><div><dt>Stack</dt><dd>Python, SQL, matplotlib, Jinja2, SMTP, pytest</dd></div></dl>
+<div class="cs-body">
+<section class="sec"><h2>Business problem</h2><div class="t">
+<p>The question each morning is simple: how did yesterday go, and where did it go wrong? Answering it takes call volume, handle time, abandonment, occupancy, utilisation and productivity, worked out the same way every day. The last three are easy to confuse: each is a share of an agent's time, divided by something different.</p>
+<p>The data does not make this easy. It records when an agent's status changed, not how long it lasted, and one missed call can appear several times when it rang several people.</p>
+</div></section>
+<section class="sec"><h2>My contribution</h2><div class="t">
+<p>I wrote down every formula first and settled the open questions before building. I also cut an early dashboard-sized design down to a short email, because a summary that gets read is worth more than a page of everything. Then I built the pipeline, with charts and highlights that point to the hour where something slipped.</p>
+</div></section>
+<section class="sec"><h2>Data &amp; tools</h2><div class="t">
+<p>SQL against a data warehouse for agent status history and inbound call records. Python for the calculations, matplotlib for the charts, Jinja2 for an email layout made for desktop mail clients, and SMTP over a verified encrypted connection for sending.</p>
+</div></section>
+<section class="sec"><h2>Scope &amp; scale</h2><div class="t">
+<p>One report per day: six headline measures compared with the day before and the previous seven days, the same measures by queue and by country, and an hour-by-hour view. The teams, countries and targets included are set in configuration files, not code.</p>
+</div></section>
+<section class="sec"><h2>Approach</h2><div class="t">
+  <ul>
+    <li><b>Durations:</b> each status ends where the next one starts. Open and overnight statuses are cut off at the edges of the reporting day, so they cannot inflate it.</li>
+    <li><b>Missed calls:</b> duplicates are removed before counting, and very short ones are not treated as abandoned.</li>
+    <li><b>Highlights:</b> plain rules, not a model, name the measures that need attention and the worst hour on the heatmap.</li>
+    <li><b>Empty hours:</b> an hour with nobody logged in is left blank, not shown as a red zero.</li>
+    <li><b>Clock changes:</b> the day the clocks go back has 25 hours. My first hourly query lost one of them; I found it and fixed it.</li>
+    <li><b>Preview and send:</b> one template produces both a local preview and an email with the charts inside it.</li>
+  </ul>
+</div></section>
+<section class="sec"><h2>Outcome</h2><div class="t">
+<p>The report builds end to end from real data: headline measures, comparisons, breakdowns, charts and highlights in one email-ready page, with no manual assembly. It was designed to run each morning and has not been rolled out, so I make no claim about business impact.</p>
+</div></section>
+<section class="sec"><h2>Evidence</h2><div class="t">
+<p>The details above come from the project's design notes, code and tests. No code, real data, screenshots or business figures are included here.</p>
+</div></section>
+<section class="sec"><h2>Limitations &amp; what's next</h2><div class="t">
+<p>The next fix is a highlight rule that treats any sharp fall as bad, even for measures where a fall is good. The report also needs a handle-time target, agreed values for the other targets, and its own retry and failure alerts; today whatever schedules it would have to watch for failures.</p>
+</div></section>
+</div>
+<div class="next"><div><div class="lbl">Next case study</div><a class="big" href="/projects/kpi-scoring-pipeline/">KPI Scoring Pipeline</a></div><a class="btn" href="/projects/">&larr; All projects</a></div>
+</div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-meta">&copy; Sunil Kumar</div>
+  <div class="footer-links">
+    <a href="/assets/Sunil-Kumar-Resume.pdf" download>Resume</a>
+  </div>
+</footer>
+<script src="/assets/swipe.js" defer></script>
+<script>
+(function(){
+  var btn = document.querySelector('.menu-btn'), sheet = document.getElementById('menu');
+  if (!btn || !sheet) return;
+  function setOpen(open){
+    sheet.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) { var first = sheet.querySelector('a'); if (first) first.focus(); } else { btn.focus(); }
+  }
+  btn.addEventListener('click', function(){ setOpen(sheet.hidden); });
+  sheet.addEventListener('click', function(e){ if (e.target.closest('a')) { sheet.hidden = true; btn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; } });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !sheet.hidden) setOpen(false); });
+  window.addEventListener('resize', function(){ if (window.innerWidth > 1024 && !sheet.hidden) setOpen(false); });
+})();
+</script>
+</body>
+</html>

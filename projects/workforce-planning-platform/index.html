@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workforce Management Platform | Sunil Kumar</title>
+<meta name="description" content="Case study: a workforce management demo on synthetic data and a forecasting service in production.">
+<link rel="canonical" href="https://sunilkumar-official.github.io/projects/workforce-planning-platform/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Workforce Management Platform | Sunil Kumar">
+<meta property="og:description" content="Case study: a workforce management demo on synthetic data and a forecasting service in production.">
+<meta property="og:url" content="https://sunilkumar-official.github.io/projects/workforce-planning-platform/">
+<meta property="og:image" content="https://sunilkumar-official.github.io/assets/og-image.png?v=6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sunil Kumar, Business Intelligence Specialist">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png?v=3" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/playfair-display-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sunil Kumar","jobTitle":"Business Intelligence & Data Solutions Specialist","url":"https://sunilkumar-official.github.io/","sameAs":["https://www.linkedin.com/in/sunilkumar-kannan","https://github.com/SunilKumar-Official"]}</script>
+</head>
+<body class="page-projects">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="rail" aria-label="Page indicator">
+  <a href="/" data-label="Home" tabindex="-1" aria-hidden="true"><i></i></a>
+  <a href="/about/" data-label="About" tabindex="-1" aria-hidden="true"><i></i></a>
+  <a href="/experience/" data-label="Experience" tabindex="-1" aria-hidden="true"><i></i></a>
+  <a href="/projects/" class="on" data-label="Projects" tabindex="-1" aria-hidden="true"><i></i></a>
+  <a href="/contact/" data-label="Contact" tabindex="-1" aria-hidden="true"><i></i></a>
+</nav>
+<div class="rail-label" aria-hidden="true"><span>Portfolio</span></div>
+<header class="site-head">
+  <a class="mark" href="/">Sunil Kumar</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="/about/">About</a>
+    <a href="/experience/">Experience</a>
+    <a href="/projects/" class="on" aria-current="page">Projects</a>
+    <a href="/contact/">Contact</a>
+  </nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+</header>
+<div class="menu-sheet" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="/">Home</a>
+    <a href="/about/">About</a>
+    <a href="/experience/">Experience</a>
+    <a href="/projects/" class="on" aria-current="page">Projects</a>
+    <a href="/contact/">Contact</a>
+  </nav>
+  <div class="sub">
+    <a href="https://www.linkedin.com/in/sunilkumar-kannan" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/SunilKumar-Official" target="_blank" rel="noopener">GitHub</a>
+    <a href="/assets/Sunil-Kumar-Resume.pdf" download>Resume (PDF)</a>
+  </div>
+</div>
+<main class="page" id="main">
+<article class="case-study">
+<div class="wrap">
+<header class="cs-hdr"><div class="lbl">Case study<u></u>Workforce management</div><h1>Workforce Management Platform</h1><p class="lede">Many small teams, each working differently, and a commercial suite that did not stretch to fit them. I built <b>the whole workflow as a demo</b> and had its first module live in production two weeks later.</p></header>
+<div class="facts"><div><strong>2</strong><span>weeks from the first line of the demo to forecasting live in production</span></div><div><strong>4</strong><span>areas working in the demo: forecasting, scheduling, intraday, capacity</span></div><div><strong>15</strong><span>minute forecast intervals in the live service</span></div><div><strong>3</strong><span>forecasting methods competing for each demand group</span></div></div>
+<dl class="par cs-summary"><div><dt>Problem</dt><dd>Teams with different kinds of work did not fit one off-the-shelf setup, and each step, from demand to rosters to sign-off, depends on the one before it.</dd></div><div><dt>My role</dt><dd>I took it from idea to production: the planning rules, the design, a full working demo and the first live module, working with DevOps to ship it.</dd></div><div class="res"><dt>Result</dt><dd>Forecasting is live in production with single sign-on, and the rest of the workflow is proven in a working demo.</dd></div><div><dt>Stack</dt><dd>Python, FastAPI, React, TypeScript, SQLite, pandas, LightGBM, Docker</dd></div></dl>
+<div class="cs-body">
+<section class="sec"><h2>Business problem</h2><div class="t">
+<p>Workforce management is more than counting staff. Work has to be forecast, turned into rosters that respect working rules, approved by a manager, published, watched on the day and planned months ahead.</p>
+<p>The company already licensed a commercial workforce suite, but it did not cover everyone. Its many small teams work in different ways, some on calls, some on chat or email, some on tasks or accounts, and fitting the suite to them meant buying further add-ons for little return.</p>
+</div></section>
+<section class="sec"><h2>My contribution</h2><div class="t">
+<p>Rather than argue for an alternative on paper, I built one people could click through: a demo of the full journey, with a fictional company and synthetic data. Then I took the part everything else depends on, the forecast, and rebuilt it as its own service on real call history, building on a forecasting pipeline I had started earlier.</p>
+<p>Getting it live meant more than code. I wrote up what DevOps needed, worked with them on a test environment, database access and single sign-on, added per-user access rights, and followed it through to production.</p>
+</div></section>
+<section class="sec"><h2>Data &amp; tools</h2><div class="t">
+<p>The demo runs on a laptop with generated data, simulated user roles and a simulated live day. The production service reads inbound call history, read only, and stores call counts by demand group and time interval, with no caller details.</p>
+</div></section>
+<section class="sec"><h2>Scope &amp; scale</h2><div class="t">
+<p>The demo covers short-term scheduling for a single voice queue and longer-term capacity planning for a fictional organisation. The production service covers forecasting and its settings only, not scheduling, approvals, intraday or capacity.</p>
+</div></section>
+<section class="sec"><h2>Approach</h2><div class="t">
+<p>The demo follows the workflow a planner and manager go through:</p>
+  <ul>
+    <li><b>Forecast:</b> a weighted seasonal average with a capped trend, a deliberately simple baseline.</li>
+    <li><b>Staffing:</b> Erlang A, which allows for callers hanging up, then an allowance for time off the phones.</li>
+    <li><b>Scheduling:</b> a rule-based scheduler that respects availability, contracted hours, rest between shifts and absences, places breaks where there is most spare cover, and lists gaps as exceptions.</li>
+    <li><b>Approval:</b> draft, submit, approve or send back, publish. Every step is logged.</li>
+    <li><b>Intraday:</b> replays the published schedule against simulated calls and raises alerts.</li>
+    <li><b>Capacity:</b> compares required and available full-time staff by team and week, allowing for ramp-up and attrition. Each kind of work (calls, messaging, email, tasks, outbound, account portfolios) has its own way of working out the demand.</li>
+  </ul>
+  <p>I began splitting the demo into services, starting with intraday, which keeps its own copy of the published schedule so it still works if scheduling is down.</p>
+  <p>The production service goes further on forecasting. The data is cleaned first, with outage days filled in and closed days kept at zero. A seasonal naive baseline, a moving average and LightGBM are backtested for each demand group, and the most accurate is used. A failed or partial run is never published, settings changes are tested before they are applied and can be rolled back, and forecasts are later compared with what actually happened.</p>
+</div></section>
+<section class="sec"><h2>Demo screens</h2><div class="shots">
+  <figure><a href="/assets/wfm-demo-forecast.webp"><img src="/assets/wfm-demo-forecast.webp" width="1600" height="1000" loading="lazy" alt="Forecasting screen: a chart of daily call history against the forecast, the staffing assumptions, and a half-hourly chart of forecast calls and required agents."></a><figcaption>Forecast and staffing</figcaption></figure>
+  <figure><a href="/assets/wfm-demo-schedule.webp"><img src="/assets/wfm-demo-schedule.webp" width="1600" height="1000" loading="lazy" alt="Scheduling screen: a published weekly roster of fictional employees with shifts, leave, daily coverage percentages and a list of understaffed periods."></a><figcaption>Weekly schedule</figcaption></figure>
+  <figure><a href="/assets/wfm-demo-intraday.webp"><img src="/assets/wfm-demo-intraday.webp" width="1600" height="1000" loading="lazy" alt="Intraday screen: a simulated day replayed to 14:45, with service level alerts, queue figures and charts of calls and agents against plan."></a><figcaption>Intraday monitoring</figcaption></figure>
+  <figure><a href="/assets/wfm-demo-capacity.webp"><img src="/assets/wfm-demo-capacity.webp" width="1600" height="1000" loading="lazy" alt="Capacity screen: required against available full-time staff over 26 weeks, headline figures and a list of teams that are short."></a><figcaption>Capacity planning</figcaption></figure>
+<p class="shots-note">Screenshots from the demo, with invented data. Select one to enlarge it.</p>
+</div><dialog class="zoom" aria-label="Enlarged screenshot"><img alt=""><p aria-live="polite"></p><button type="button" class="zoom-prev" aria-label="Previous screenshot">&larr;</button><button type="button" class="zoom-next" aria-label="Next screenshot">&rarr;</button><button type="button" class="zoom-close" aria-label="Close">&times;</button></dialog>
+<script src="/assets/zoom.js" defer></script></section>
+<section class="sec"><h2>Outcome</h2><div class="t">
+<p>The forecasting service was approved for production, passed through a test environment and went live with single sign-on and per-user access rights. The demo shows where it goes next: one workflow from forecast to roster, approval, the day itself and capacity months ahead.</p>
+<p>If the remaining modules are built, the platform could replace the commercial suite and its licence fees. That saving is potential, not yet realised, and it is too early to claim a business impact.</p>
+</div></section>
+<section class="sec"><h2>Evidence</h2><div class="t">
+<p>The design details above come from the demo's architecture notes, business rules and tests. No code, real data or business figures are included here.</p>
+</div></section>
+<section class="sec"><h2>Limitations &amp; what's next</h2><div class="t">
+<p>The demo's scheduler is greedy, so it can crowd the middle of the day and leave nights short; a proper optimiser is the next step there. Staffing assumes a single queue, with no multi-skill routing. Intraday is a simulation, and a live version needs a real-time telephony feed. Many capacity assumptions are invented and would need measured values. Next for the live service is better performance and reliability, then adding scheduling and approvals.</p>
+</div></section>
+</div>
+<div class="next"><div><div class="lbl">Next case study</div><a class="big" href="/projects/daily-kpi-email-report/">Daily KPI Email Report</a></div><a class="btn" href="/projects/">&larr; All projects</a></div><a class="btn" href="/projects/">&larr; All projects</a></div>
+</div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-meta">&copy; Sunil Kumar</div>
+  <div class="footer-links">
+    <a href="/assets/Sunil-Kumar-Resume.pdf" download>Resume</a>
+  </div>
+</footer>
+<script src="/assets/swipe.js" defer></script>
+<script>
+(function(){
+  var btn = document.querySelector('.menu-btn'), sheet = document.getElementById('menu');
+  if (!btn || !sheet) return;
+  function setOpen(open){
+    sheet.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) { var first = sheet.querySelector('a'); if (first) first.focus(); } else { btn.focus(); }
+  }
+  btn.addEventListener('click', function(){ setOpen(sheet.hidden); });
+  sheet.addEventListener('click', function(e){ if (e.target.closest('a')) { sheet.hidden = true; btn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; } });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !sheet.hidden) setOpen(false); });
+  window.addEventListener('resize', function(){ if (window.innerWidth > 1024 && !sheet.hidden) setOpen(false); });
+})();
+</script>
+</body>
+</html>

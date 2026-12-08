@@ -10,6 +10,9 @@ if str(ROOT) not in sys.path:
 from tools import generate_pages
 
 
+CASE_STUDIES = ("workforce-planning-platform", "daily-kpi-email-report", "kpi-scoring-pipeline", "customer-support-data-platform", "data-quality-checks-pipeline", "conversation-intelligence-platform", "small-model-quality-review")  # in "next case study" order
+
+
 class GeneratePagesTests(unittest.TestCase):
     """Generates the whole site into a fresh temp directory once per test (setUp),
     never into the real repo paths — generate_pages.main() defaults to writing
@@ -73,15 +76,14 @@ class GeneratePagesTests(unittest.TestCase):
             self.assertNotIn('href="/posts/"', self.page(route))
             self.assertNotIn('href="/testimonials/"', self.page(route))
 
-    def test_projects_index_links_to_all_three_case_studies(self):
+    def test_projects_index_links_to_all_case_studies(self):
         index = self.page("projects")
-        self.assertIn('href="/projects/kpi-scoring-pipeline/"', index)
-        self.assertIn('href="/projects/customer-support-data-platform/"', index)
-        self.assertIn('href="/projects/conversation-intelligence-platform/"', index)
+        for slug in CASE_STUDIES:
+            self.assertIn(f'href="/projects/{slug}/"', index)
         self.assertIn('id="pjTiles"', index)  # the two lighter projects still render from data.js
 
     def test_each_case_study_page_covers_all_eight_template_sections(self):
-        for slug in ("kpi-scoring-pipeline", "customer-support-data-platform", "conversation-intelligence-platform"):
+        for slug in CASE_STUDIES:
             page = self.page(f"projects/{slug}")
             for heading in ("<h2>Business problem</h2>", "<h2>My contribution</h2>",
                              "<h2>Data &amp; tools</h2>", "<h2>Scope &amp; scale</h2>",
@@ -90,15 +92,19 @@ class GeneratePagesTests(unittest.TestCase):
                 self.assertIn(heading, page, f"{slug} is missing the '{heading}' section")
 
     def test_each_case_study_opens_with_a_problem_role_result_stack_summary(self):
-        for slug in ("kpi-scoring-pipeline", "customer-support-data-platform", "conversation-intelligence-platform"):
+        for slug in CASE_STUDIES:
             page = self.page(f"projects/{slug}")
             summary = page.split('class="par cs-summary"')[1].split("</dl>")[0]
             for label in ("Problem", "My role", "Result", "Stack"):
                 self.assertIn(f"<dt>{label}</dt>", summary)
             self.assertLess(page.index("cs-summary"), page.index('class="cs-body"'))
 
+    def test_next_case_study_links_form_one_loop(self):
+        for slug, following in zip(CASE_STUDIES, CASE_STUDIES[1:] + CASE_STUDIES[:1]):
+            self.assertIn(f'class="big" href="/projects/{following}/"', self.page(f"projects/{slug}"))
+
     def test_each_case_study_page_links_back_to_all_projects(self):
-        for slug in ("kpi-scoring-pipeline", "customer-support-data-platform", "conversation-intelligence-platform"):
+        for slug in CASE_STUDIES:
             page = self.page(f"projects/{slug}")
             self.assertIn('href="/projects/"', page)
 
@@ -138,8 +144,8 @@ class GeneratePagesTests(unittest.TestCase):
         self.assertIn("Associate Real Time Analyst", self.page("experience"))
         self.assertNotIn("Workforce Management Analyst", home)
 
-    def test_eight_routes_are_defined(self):
-        self.assertEqual(len(generate_pages.PAGES), 8)
+    def test_twelve_routes_are_defined(self):
+        self.assertEqual(len(generate_pages.PAGES), 12)
 
     def test_og_tags_are_present_and_url_is_per_route(self):
         home = self.page("")

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Testing a Small Model for Quality Review | Sunil Kumar</title>
+<meta name="description" content="Case study: testing whether a small model could learn human quality review judgments, and recommending against it.">
+<link rel="canonical" href="https://sunilkumar-official.github.io/projects/small-model-quality-review/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Testing a Small Model for Quality Review | Sunil Kumar">
+<meta property="og:description" content="Case study: testing whether a small model could learn human quality review judgments, and recommending against it.">
+<meta property="og:url" content="https://sunilkumar-official.github.io/projects/small-model-quality-review/">
+<meta property="og:image" content="https://sunilkumar-official.github.io/assets/og-image.png?v=6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sunil Kumar, Business Intelligence Specialist">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png?v=3" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<link rel="preload" href="/assets/fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/playfair-display-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sunil Kumar","jobTitle":"Business Intelligence & Data Solutions Specialist","url":"https://sunilkumar-official.github.io/","sameAs":["https://www.linkedin.com/in/sunilkumar-kannan","https://github.com/SunilKumar-Official"]}</script>
+</head>
+<body class="page-projects">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="rail" aria-label="Page indicator">
+  <a href="/" data-label="Home" tabindex="-1" aria-hidden="true"><i></i></a>
+  <a href="/about/" data-label="About" tabindex="-1" aria-hidden="true"><i></i></a>
+  <a href="/experience/" data-label="Experience" tabindex="-1" aria-hidden="true"><i></i></a>
+  <a href="/projects/" class="on" data-label="Projects" tabindex="-1" aria-hidden="true"><i></i></a>
+  <a href="/contact/" data-label="Contact" tabindex="-1" aria-hidden="true"><i></i></a>
+</nav>
+<div class="rail-label" aria-hidden="true"><span>Portfolio</span></div>
+<header class="site-head">
+  <a class="mark" href="/">Sunil Kumar</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="/about/">About</a>
+    <a href="/experience/">Experience</a>
+    <a href="/projects/" class="on" aria-current="page">Projects</a>
+    <a href="/contact/">Contact</a>
+  </nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+</header>
+<div class="menu-sheet" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="/">Home</a>
+    <a href="/about/">About</a>
+    <a href="/experience/">Experience</a>
+    <a href="/projects/" class="on" aria-current="page">Projects</a>
+    <a href="/contact/">Contact</a>
+  </nav>
+  <div class="sub">
+    <a href="https://www.linkedin.com/in/sunilkumar-kannan" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/SunilKumar-Official" target="_blank" rel="noopener">GitHub</a>
+    <a href="/assets/Sunil-Kumar-Resume.pdf" download>Resume (PDF)</a>
+  </div>
+</div>
+<main class="page" id="main">
+<article class="case-study">
+<div class="wrap">
+<header class="cs-hdr"><div class="lbl">Case study<u></u>Model evaluation</div><h1>Testing a Small Model for Quality Review</h1><p class="lede">Could a small model learn how human reviewers judge empathy in support chats? I tested that before building anything around it, and <b>recommended against it</b>.</p></header>
+<div class="facts"><div><strong>~74%</strong><span>of failures to catch, the bar to pass</span></div><div><strong>~22%</strong><span>caught with no fine-tuning</span></div><div><strong>~19%</strong><span>caught after fine-tuning</span></div><div><strong>5</strong><span>folds of cross-validation</span></div></div>
+<dl class="par cs-summary"><div><dt>Problem</dt><dd>Human reviewers can only check a sample of support chats. A cheap model that flags likely failures for a person to look at would widen that coverage.</dd></div><div><dt>My role</dt><dd>I built the data pipeline and redaction, set the pass bar, ran the baseline and the fine-tune, and made the recommendation.</dd></div><div class="res"><dt>Result</dt><dd>A clear no: the fine-tuned model did no better than the untrained one and fell far short of the bar. I recommended abandoning the approach.</dd></div><div><dt>Stack</dt><dd>Python, <a href="https://github.com/NandhaKishorM/laya" rel="noopener">Laya</a> (a small open-source decision model)</dd></div></dl>
+<div class="cs-body">
+<section class="sec"><h2>Business problem</h2><div class="t">
+<p>The riskiest assumption was that the model could learn the reviewers' judgment on a single criterion: did the agent acknowledge the customer's problem with empathy? If it could not, nothing built around it would matter.</p>
+</div></section>
+<section class="sec"><h2>My contribution</h2><div class="t">
+<p>I ran this as a go or no-go experiment. I replaced my first target, 85% agreement with reviewers, before evaluating, because a model that passes everything and catches nothing can still agree often. The new bar came from the use case: catch about three quarters of the failures reviewers found, while flagging no more than 10% of the conversations they passed.</p>
+</div></section>
+<section class="sec"><h2>Data &amp; tools</h2><div class="t">
+<p>Past human review labels joined to chat transcripts, with unusable reviews dropped, such as conflicting ones or chats with no agent reply. Personal data was redacted before training using patterns and name lists, with no language model involved.</p>
+</div></section>
+<section class="sec"><h2>Scope &amp; scale</h2><div class="t">
+<p>A proof of concept on one model checkpoint. Nothing was deployed and no conversation was scored for real use.</p>
+</div></section>
+<section class="sec"><h2>Approach</h2><div class="t">
+  <ul>
+    <li><b>Baseline first:</b> the model was scored with no training, to give fine-tuning something to beat.</li>
+    <li><b>Cross-validation:</b> a 5-fold fine-tune, so every conversation was scored by a model that had not trained on it.</li>
+    <li><b>Testing my own explanation:</b> I first suspected too few examples of failure, so I repeated the experiment on a second criterion where failures were more common. The share caught got worse, not better.</li>
+    <li><b>Another framing:</b> an untrained check with a three-way version of the question showed no separation either.</li>
+  </ul>
+</div></section>
+<section class="sec"><h2>Outcome</h2><div class="t">
+<p>Fine-tuning did not beat the untrained baseline. Three of the five folds caught no failures at all, and the average failure score was practically the same for conversations reviewers failed and passed. Allowing 30% of passed conversations to be flagged only raised the catch to about 37%.</p>
+<p>The checkpoint I tested did not pick up a usable signal for this kind of judgment, so I recommended abandoning the approach. The suggested next step, fixed rules plus a general-purpose language model for the judgment calls, was not built or tested.</p>
+</div></section>
+<section class="sec"><h2>Evidence</h2><div class="t">
+<p>The figures come from the project's write-up. They are slightly optimistic, because the decision threshold was chosen on the same predictions it was measured on. No code, data, model files or conversation text are included here.</p>
+</div></section>
+<section class="sec"><h2>Limitations &amp; what's next</h2><div class="t">
+<p>The result applies to one Laya checkpoint and this kind of chat review, not to Laya or small models in general. The question given to the model was my own wording, and some disagreements suggest reviewers applied a stricter standard. Agreement between human reviewers was not measured. About a fifth of transcripts were too long for the model and were cut short. Redaction was checked with scripted scans and sampled reading, which lowers the risk of leftover personal data but does not rule it out.</p>
+</div></section>
+</div>
+<div class="next"><div><div class="lbl">Next case study</div><a class="big" href="/projects/workforce-planning-platform/">Workforce Management Platform</a></div><a class="btn" href="/projects/">&larr; All projects</a></div>
+</div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-meta">&copy; Sunil Kumar</div>
+  <div class="footer-links">
+    <a href="/assets/Sunil-Kumar-Resume.pdf" download>Resume</a>
+  </div>
+</footer>
+<script src="/assets/swipe.js" defer></script>
+<script>
+(function(){
+  var btn = document.querySelector('.menu-btn'), sheet = document.getElementById('menu');
+  if (!btn || !sheet) return;
+  function setOpen(open){
+    sheet.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) { var first = sheet.querySelector('a'); if (first) first.focus(); } else { btn.focus(); }
+  }
+  btn.addEventListener('click', function(){ setOpen(sheet.hidden); });
+  sheet.addEventListener('click', function(e){ if (e.target.closest('a')) { sheet.hidden = true; btn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; } });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !sheet.hidden) setOpen(false); });
+  window.addEventListener('resize', function(){ if (window.innerWidth > 1024 && !sheet.hidden) setOpen(false); });
+})();
+</script>
+</body>
+</html>

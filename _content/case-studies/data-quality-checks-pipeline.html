@@ -1,0 +1,42 @@
+<article class="case-study">
+<div class="wrap">
+<header class="cs-hdr"><div class="lbl">Case study<u></u>Data quality</div><h1>Data Quality Checks Pipeline</h1><p class="lede">Bad data rarely announces itself. I wrote a small pipeline where <b>the rules live in a config file</b>, every result is kept, and a serious failure stops the job.</p></header>
+<div class="facts"><div><strong>5</strong><span>check types: completeness, uniqueness, validity, freshness, volume</span></div><div><strong>3</strong><span>severity levels: warn, fail, critical</span></div><div><strong>3</strong><span>exit codes, so a scheduler can react</span></div><div><strong>12</strong><span>assertions in an end-to-end test on dirty data</span></div></div>
+<dl class="par cs-summary"><div><dt>Problem</dt><dd>Missing values, duplicates and stalled loads can sit unnoticed in a database, and a script that only prints its findings leaves no history.</dd></div><div><dt>My role</dt><dd>My own project, written outside work: the design, the code and its end-to-end test.</dd></div><div class="res"><dt>Result</dt><dd>The end-to-end test passes on SQLite with deliberately dirty data. It is written for PostgreSQL but has not been tested on it.</dd></div><div><dt>Stack</dt><dd>Python, SQLAlchemy, YAML, Click, PostgreSQL (target), SQLite (tests)</dd></div></dl>
+<div class="cs-body">
+<section class="sec"><h2>Business problem</h2><div class="t">
+<p>A table can be wrong in quiet ways: a required field is empty, a key appears twice, a status is not one of the allowed values, or an upstream load simply stops. Checking by hand does not scale, and one-off scripts leave no record of what was checked or when.</p>
+</div></section>
+<section class="sec"><h2>My contribution</h2><div class="t">
+<p>I wrote the whole pipeline: the rule file format and its validation, the five checks, result storage, console and HTML reports, an optional Slack alert, the command line and the test.</p>
+</div></section>
+<section class="sec"><h2>Data &amp; tools</h2><div class="t">
+<p>Python with SQLAlchemy for database access, YAML for the rules, Click for the command line. It is designed for PostgreSQL; the test uses a temporary SQLite database.</p>
+</div></section>
+<section class="sec"><h2>Scope &amp; scale</h2><div class="t">
+<p>A command-line job, not a service, meant to be run by whatever already schedules jobs. Each rule names a table, a check, its threshold and its severity.</p>
+</div></section>
+<section class="sec"><h2>Approach</h2><div class="t">
+<p>The main decision was to treat rules as data. Adding or changing a check means editing the config file, and its version history shows which policy was in force.</p>
+  <ul>
+    <li><b>Checks:</b> null rates, duplicate keys, allowed values, number ranges and formats, how old the newest row is, and row counts that move too far.</li>
+    <li><b>Moving baseline:</b> the volume check compares today's row count with the table's own recent history, so there is no fixed number to keep updating.</li>
+    <li><b>One result shape:</b> every check returns the same kind of record, so storage, reports and alerts do not care which check produced it.</li>
+    <li><b>History:</b> each run is logged and its results are added to the database, so past failures can be queried.</li>
+    <li><b>Severity:</b> a warning appears in the report without failing the job; a failure or critical result makes it exit with an error.</li>
+    <li><b>Secrets:</b> the connection string and alert address can be read from environment variables, keeping them out of the rule file.</li>
+  </ul>
+</div></section>
+<section class="sec"><h2>Outcome</h2><div class="t">
+<p>A working pipeline whose end-to-end test seeds a throwaway database with missing values, duplicates, a badly formatted email, out-of-range values and stale timestamps, then confirms the checks report them.</p>
+</div></section>
+<section class="sec"><h2>Evidence</h2><div class="t">
+<p>The details above come from the project's code and test. The repository is private, so no code is linked here.</p>
+</div></section>
+<section class="sec"><h2>Limitations &amp; what's next</h2><div class="t">
+<p>Only SQLite has been tested, so the PostgreSQL-specific parts are unproven and running it there is the next step. The test covers the volume check on a normal day, not on an anomaly. Later additions could include detecting schema changes and checking references between tables.</p>
+</div></section>
+</div>
+<div class="next"><div><div class="lbl">Next case study</div><a class="big" href="/projects/conversation-intelligence-platform/">Conversation Intelligence Platform</a></div><a class="btn" href="/projects/">&larr; All projects</a></div>
+</div>
+</article>
