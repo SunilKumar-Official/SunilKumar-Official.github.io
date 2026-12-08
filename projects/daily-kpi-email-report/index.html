@@ -41,6 +41,7 @@
     <a href="/experience/">Experience</a>
     <a href="/projects/" class="on" aria-current="page">Projects</a>
     <a href="/contact/">Contact</a>
+    <a href="/assets/Sunil-Kumar-Resume.pdf" download>Resume</a>
   </nav>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
 </header>
@@ -63,7 +64,6 @@
 <div class="wrap">
 <header class="cs-hdr"><div class="lbl">Case study<u></u>Reporting automation</div><h1>Daily KPI Email Report</h1><p class="lede">Managers need to know how yesterday went, but the raw data only says what happened, not how well. I designed and built <b>one daily email</b> that works it out and shows where to look first.</p><a class="chapter-link" href="/#judgement">&larr; Part of my story: What I tried</a></header>
 <div class="facts"><div><strong>6</strong><span>contact-centre KPIs, each with a written formula</span></div><div><strong>2</strong><span>hourly charts: call volume and a performance heatmap</span></div><div><strong>2</strong><span>breakdown tables: by queue and by country</span></div><div><strong>150+</strong><span>automated tests</span></div></div>
-<dl class="par cs-summary"><div><dt>Problem</dt><dd>A manager needs a quick, reliable read on yesterday, but the source data is a stream of status changes and call records, with no ready-made measures.</dd></div><div><dt>My role</dt><dd>I designed the report and built all of it: queries, calculations, charts, written highlights, the email and its tests.</dd></div><div class="res"><dt>Result</dt><dd>One command turns a day of real data into a finished report, run locally. It has not been rolled out.</dd></div><div><dt>Stack</dt><dd>Python, SQL, matplotlib, Jinja2, SMTP, pytest</dd></div></dl>
 <div class="cs-body">
 <section class="sec"><h2>Business problem</h2><div class="t">
 <p>The question each morning is simple: how did yesterday go, and where did it go wrong? Answering it takes call volume, handle time, abandonment, occupancy, utilisation and productivity, worked out the same way every day. The last three are easy to confuse: each is a share of an agent's time, divided by something different.</p>
@@ -98,7 +98,7 @@
 <p>The next fix is a highlight rule that treats any sharp fall as bad, even for measures where a fall is good. The report also needs a handle-time target, agreed values for the other targets, and its own retry and failure alerts; today whatever schedules it would have to watch for failures.</p>
 </div></section>
 </div>
-<div class="next"><div><div class="lbl">Next case study</div><a class="big" href="/projects/kpi-scoring-pipeline/">KPI Scoring Pipeline</a></div><a class="btn" href="/projects/">&larr; All projects</a></div>
+<div class="next"><div><div class="lbl">Next case study</div><a class="big" href="/projects/data-quality-checks-pipeline/">Data Quality Checks Pipeline</a></div><a class="btn" href="/projects/">&larr; All projects</a></div>
 </div>
 </article>
 

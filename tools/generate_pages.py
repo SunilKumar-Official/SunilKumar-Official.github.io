@@ -17,7 +17,7 @@ PAGES = [
      "Sunil Kumar, Business Intelligence & Data Solutions Specialist. Operational understanding, analytics and data engineering for reliable data solutions."),
     ("about", "about.html",
      "About | Sunil Kumar",
-     "How Sunil Kumar went from customer service and workforce management into Business Intelligence and data engineering."),
+     "How Sunil Kumar works with data, and where Sunil is headed next."),
     ("contact", "contact.html",
      "Contact | Sunil Kumar",
      "Get in touch with Sunil Kumar on LinkedIn or GitHub."),

@@ -1,6 +1,6 @@
 <div class="wrap">
   <header class="hdr">
-    <div class="lbl">Experience<u></u>2017 &ndash; present</div>
+    <div class="lbl">Experience<u></u>2017 &ndash; 2026</div>
     <h1>From customer calls to data platforms.</h1>
     <p class="lede">Four stages, one question throughout: what is this number actually for?</p>
   </header>
@@ -32,14 +32,10 @@
   root.innerHTML = CAREER.map(function(stage, i){
     var r = ROLES[stage.id];
     var role = r ? '<div class="role">' + esc(r[0]) + '<u></u>' + esc(r[1]) + '</div>' : '';
-    var a = (stage.achievements || [])[0];
-    var par = a ? '<dl class="par"><div><dt>Problem</dt><dd>' + esc(a.problem) + '</dd></div>' +
-      '<div><dt>What I did</dt><dd>' + esc(a.action) + '</dd></div>' +
-      '<div class="res"><dt>Result</dt><dd>' + esc(a.result) + '</dd></div></dl>' : '';
     var skills = (stage.skills || []).length ? '<div class="tags">' + stage.skills.map(function(s){ return '<span>' + esc(s) + '</span>'; }).join('') + '</div>' : '';
     return '<article class="stage-row"><div class="per"><span class="n">' + pad(i + 1) + '</span><span class="y">' + esc(stage.period) + '</span></div>' +
       '<div class="mk" aria-hidden="true"><i></i></div><div class="cnt">' + role + '<h2>' + esc(stage.title) + '</h2>' +
-      '<p class="sum">' + esc(stage.summary) + '</p>' + par + skills + '</div></article>';
+      '<p class="sum">' + esc(stage.summary) + '</p>' + skills + '</div></article>';
   }).join('');
 })();
 </script>

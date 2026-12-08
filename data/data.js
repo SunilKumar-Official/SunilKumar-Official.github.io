@@ -144,12 +144,12 @@ window.SITE_DATA = {
     {
       "id": "continued-learning",
       "title": "Data platform and automation",
-      "period": "Jan 2026 – Present",
-      "summary": "BI Specialist at Foodhub — monthly performance insights for senior leadership, plus designing and building the data platform and automation the team now runs on.",
+      "period": "Jan 2026 – Dec 2026",
+      "summary": "BI Specialist at Foodhub — monthly performance insights for senior leadership, plus designing and building the data platform and automation the team ran on.",
       "achievements": [
         {
           "problem": "Every operational team calculated KPIs with a different, mostly manual method — some using spreadsheets, one using an entirely different point-based scoring system instead of a percentage one.",
-          "action": "Designed one standardized Combined Performance Score methodology and built the automated pipeline that runs it, end to end, including a dbt pipeline I own and the data platform it runs on.",
+          "action": "Designed one standardized Combined Performance Score methodology and built the automated pipeline that runs it, end to end, including a dbt pipeline I owned and the data platform it ran on.",
           "result": "Gave a fragmented, manual process one standardised method and an automated monthly calculation — full story in the KPI Scoring Pipeline case study."
         }
       ],

@@ -41,6 +41,7 @@
     <a href="/experience/">Experience</a>
     <a href="/projects/" class="on" aria-current="page">Projects</a>
     <a href="/contact/">Contact</a>
+    <a href="/assets/Sunil-Kumar-Resume.pdf" download>Resume</a>
   </nav>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
 </header>
@@ -63,8 +64,15 @@
 <div class="wrap">
 <header class="cs-hdr"><div class="lbl">Case study<u></u>Workforce management</div><h1>Workforce Management Platform</h1><p class="lede">Many small teams, each working differently, and a commercial suite that did not stretch to fit them. I built <b>the whole workflow as a demo</b> and had its first module live in production two weeks later.</p><a class="chapter-link" href="/#time">&larr; Part of my story: Giving time back</a></header>
 <div class="facts"><div><strong>2</strong><span>weeks from the first line of the demo to forecasting live in production</span></div><div><strong>4</strong><span>areas working in the demo: forecasting, scheduling, intraday, capacity</span></div><div><strong>15</strong><span>minute forecast intervals in the live service</span></div><div><strong>3</strong><span>forecasting methods competing for each demand group</span></div></div>
-<dl class="par cs-summary"><div><dt>Problem</dt><dd>Teams with different kinds of work did not fit one off-the-shelf setup, and each step, from demand to rosters to sign-off, depends on the one before it.</dd></div><div><dt>My role</dt><dd>I took it from idea to production: the planning rules, the design, a full working demo and the first live module, working with DevOps to ship it.</dd></div><div class="res"><dt>Result</dt><dd>Forecasting is live in production with single sign-on, and the rest of the workflow is proven in a working demo.</dd></div><div><dt>Stack</dt><dd>Python, FastAPI, React, TypeScript, SQLite, pandas, LightGBM, Docker</dd></div></dl>
 <div class="cs-body">
+<section class="sec"><h2>Demo screens</h2><div class="shots">
+  <figure><a href="/assets/wfm-demo-forecast.webp"><img src="/assets/wfm-demo-forecast.webp" width="1600" height="1000" loading="lazy" alt="Forecasting screen: a chart of daily call history against the forecast, the staffing assumptions, and a half-hourly chart of forecast calls and required agents."></a><figcaption>Forecast and staffing</figcaption></figure>
+  <figure><a href="/assets/wfm-demo-schedule.webp"><img src="/assets/wfm-demo-schedule.webp" width="1600" height="1000" loading="lazy" alt="Scheduling screen: a published weekly roster of fictional employees with shifts, leave, daily coverage percentages and a list of understaffed periods."></a><figcaption>Weekly schedule</figcaption></figure>
+  <figure><a href="/assets/wfm-demo-intraday.webp"><img src="/assets/wfm-demo-intraday.webp" width="1600" height="1000" loading="lazy" alt="Intraday screen: a simulated day replayed to 14:45, with service level alerts, queue figures and charts of calls and agents against plan."></a><figcaption>Intraday monitoring</figcaption></figure>
+  <figure><a href="/assets/wfm-demo-capacity.webp"><img src="/assets/wfm-demo-capacity.webp" width="1600" height="1000" loading="lazy" alt="Capacity screen: required against available full-time staff over 26 weeks, headline figures and a list of teams that are short."></a><figcaption>Capacity planning</figcaption></figure>
+<p class="shots-note">Screenshots from the demo, with invented data. Select one to enlarge it.</p>
+</div><dialog class="zoom" aria-label="Enlarged screenshot"><img alt=""><p aria-live="polite"></p><button type="button" class="zoom-prev" aria-label="Previous screenshot">&larr;</button><button type="button" class="zoom-next" aria-label="Next screenshot">&rarr;</button><button type="button" class="zoom-close" aria-label="Close">&times;</button></dialog>
+<script src="/assets/zoom.js" defer></script></section>
 <section class="sec"><h2>Business problem</h2><div class="t">
 <p>Workforce management is more than counting staff. Work has to be forecast, turned into rosters that respect working rules, approved by a manager, published, watched on the day and planned months ahead.</p>
 <p>The company already licensed a commercial workforce suite, but it did not cover everyone. Its many small teams work in different ways, some on calls, some on chat or email, some on tasks or accounts, and fitting the suite to them meant buying further add-ons for little return.</p>
@@ -75,6 +83,7 @@
 </div></section>
 <section class="sec"><h2>Data &amp; tools</h2><div class="t">
 <p>The demo runs on a laptop with generated data, simulated user roles and a simulated live day. The production service reads inbound call history, read only, and stores call counts by demand group and time interval, with no caller details.</p>
+<p>Built with Python, FastAPI, React, TypeScript, SQLite, pandas, LightGBM and Docker.</p>
 </div></section>
 <section class="sec"><h2>Scope &amp; scale</h2><div class="t">
 <p>The demo covers short-term scheduling for a single voice queue and longer-term capacity planning for a fictional organisation. The production service covers forecasting and its settings only, not scheduling, approvals, intraday or capacity.</p>
@@ -92,14 +101,6 @@
   <p>I began splitting the demo into services, starting with intraday, which keeps its own copy of the published schedule so it still works if scheduling is down.</p>
   <p>The production service goes further on forecasting. The data is cleaned first, with outage days filled in and closed days kept at zero. A seasonal naive baseline, a moving average and LightGBM are backtested for each demand group, and the most accurate is used. A failed or partial run is never published, settings changes are tested before they are applied and can be rolled back, and forecasts are later compared with what actually happened.</p>
 </div></section>
-<section class="sec"><h2>Demo screens</h2><div class="shots">
-  <figure><a href="/assets/wfm-demo-forecast.webp"><img src="/assets/wfm-demo-forecast.webp" width="1600" height="1000" loading="lazy" alt="Forecasting screen: a chart of daily call history against the forecast, the staffing assumptions, and a half-hourly chart of forecast calls and required agents."></a><figcaption>Forecast and staffing</figcaption></figure>
-  <figure><a href="/assets/wfm-demo-schedule.webp"><img src="/assets/wfm-demo-schedule.webp" width="1600" height="1000" loading="lazy" alt="Scheduling screen: a published weekly roster of fictional employees with shifts, leave, daily coverage percentages and a list of understaffed periods."></a><figcaption>Weekly schedule</figcaption></figure>
-  <figure><a href="/assets/wfm-demo-intraday.webp"><img src="/assets/wfm-demo-intraday.webp" width="1600" height="1000" loading="lazy" alt="Intraday screen: a simulated day replayed to 14:45, with service level alerts, queue figures and charts of calls and agents against plan."></a><figcaption>Intraday monitoring</figcaption></figure>
-  <figure><a href="/assets/wfm-demo-capacity.webp"><img src="/assets/wfm-demo-capacity.webp" width="1600" height="1000" loading="lazy" alt="Capacity screen: required against available full-time staff over 26 weeks, headline figures and a list of teams that are short."></a><figcaption>Capacity planning</figcaption></figure>
-<p class="shots-note">Screenshots from the demo, with invented data. Select one to enlarge it.</p>
-</div><dialog class="zoom" aria-label="Enlarged screenshot"><img alt=""><p aria-live="polite"></p><button type="button" class="zoom-prev" aria-label="Previous screenshot">&larr;</button><button type="button" class="zoom-next" aria-label="Next screenshot">&rarr;</button><button type="button" class="zoom-close" aria-label="Close">&times;</button></dialog>
-<script src="/assets/zoom.js" defer></script></section>
 <section class="sec"><h2>Outcome</h2><div class="t">
 <p>The forecasting service was approved for production, passed through a test environment and went live with single sign-on and per-user access rights. The demo shows where it goes next: one workflow from forecast to roster, approval, the day itself and capacity months ahead.</p>
 <p>If the remaining modules are built, the platform could replace the commercial suite and its licence fees. That saving is potential, not yet realised, and it is too early to claim a business impact.</p>
@@ -108,10 +109,10 @@
 <p>The design details above come from the demo's architecture notes, business rules and tests. No code, real data or business figures are included here.</p>
 </div></section>
 <section class="sec"><h2>Limitations &amp; what's next</h2><div class="t">
-<p>The demo's scheduler is greedy, so it can crowd the middle of the day and leave nights short; a proper optimiser is the next step there. Staffing assumes a single queue, with no multi-skill routing. Intraday is a simulation, and a live version needs a real-time telephony feed. Many capacity assumptions are invented and would need measured values. Next for the live service is better performance and reliability, then adding scheduling and approvals.</p>
+<p>The demo's scheduler is greedy, so it can crowd the middle of the day and leave nights short; a proper optimiser is the next step there. Staffing assumes a single queue, with no multi-skill routing. Intraday is a simulation, and a live version needs a real-time telephony feed. Many capacity assumptions are invented and would need measured values. When I left, next for the live service was better performance and reliability, then adding scheduling and approvals.</p>
 </div></section>
 </div>
-<div class="next"><div><div class="lbl">Next case study</div><a class="big" href="/projects/daily-kpi-email-report/">Daily KPI Email Report</a></div><a class="btn" href="/projects/">&larr; All projects</a></div><a class="btn" href="/projects/">&larr; All projects</a></div>
+<div class="next"><div><div class="lbl">Next case study</div><a class="big" href="/projects/kpi-scoring-pipeline/">KPI Scoring Pipeline</a></div><a class="btn" href="/projects/">&larr; All projects</a></div>
 </div>
 </article>
 

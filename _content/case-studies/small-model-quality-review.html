@@ -2,7 +2,6 @@
 <div class="wrap">
 <header class="cs-hdr"><div class="lbl">Case study<u></u>Model evaluation</div><h1>Testing a Small Model for Quality Review</h1><p class="lede">Could a small model learn how human reviewers judge empathy in support chats? I tested that before building anything around it, and <b>recommended against it</b>.</p></header>
 <div class="facts"><div><strong>~74%</strong><span>of failures to catch, the bar to pass</span></div><div><strong>~22%</strong><span>caught with no fine-tuning</span></div><div><strong>~19%</strong><span>caught after fine-tuning</span></div><div><strong>5</strong><span>folds of cross-validation</span></div></div>
-<dl class="par cs-summary"><div><dt>Problem</dt><dd>Human reviewers can only check a sample of support chats. A cheap model that flags likely failures for a person to look at would widen that coverage.</dd></div><div><dt>My role</dt><dd>I built the data pipeline and redaction, set the pass bar, ran the baseline and the fine-tune, and made the recommendation.</dd></div><div class="res"><dt>Result</dt><dd>A clear no: the fine-tuned model did no better than the untrained one and fell far short of the bar. I recommended abandoning the approach.</dd></div><div><dt>Stack</dt><dd>Python, <a href="https://github.com/NandhaKishorM/laya" rel="noopener">Laya</a> (a small open-source decision model)</dd></div></dl>
 <div class="cs-body">
 <section class="sec"><h2>Business problem</h2><div class="t">
 <p>The riskiest assumption was that the model could learn the reviewers' judgment on a single criterion: did the agent acknowledge the customer's problem with empathy? If it could not, nothing built around it would matter.</p>
@@ -11,7 +10,7 @@
 <p>I ran this as a go or no-go experiment. I replaced my first target, 85% agreement with reviewers, before evaluating, because a model that passes everything and catches nothing can still agree often. The new bar came from the use case: catch about three quarters of the failures reviewers found, while flagging no more than 10% of the conversations they passed.</p>
 </div></section>
 <section class="sec"><h2>Data &amp; tools</h2><div class="t">
-<p>Past human review labels joined to chat transcripts, with unusable reviews dropped, such as conflicting ones or chats with no agent reply. Personal data was redacted before training using patterns and name lists, with no language model involved.</p>
+<p>Past human review labels joined to chat transcripts, with unusable reviews dropped, such as conflicting ones or chats with no agent reply. Personal data was redacted before training using patterns and name lists, with no language model involved. The model was <a href="https://github.com/NandhaKishorM/laya" rel="noopener">Laya</a>, a small open-source decision model, run from Python.</p>
 </div></section>
 <section class="sec"><h2>Scope &amp; scale</h2><div class="t">
 <p>A proof of concept on one model checkpoint. Nothing was deployed and no conversation was scored for real use.</p>

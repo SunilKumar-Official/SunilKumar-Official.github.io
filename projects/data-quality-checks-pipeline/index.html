@@ -41,6 +41,7 @@
     <a href="/experience/">Experience</a>
     <a href="/projects/" class="on" aria-current="page">Projects</a>
     <a href="/contact/">Contact</a>
+    <a href="/assets/Sunil-Kumar-Resume.pdf" download>Resume</a>
   </nav>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
 </header>
@@ -63,7 +64,6 @@
 <div class="wrap">
 <header class="cs-hdr"><div class="lbl">Case study<u></u>Data quality</div><h1>Data Quality Checks Pipeline</h1><p class="lede">Bad data rarely announces itself. I wrote a small pipeline where <b>the rules live in a config file</b>, every result is kept, and a serious failure stops the job.</p><a class="chapter-link" href="/#judgement">&larr; Part of my story: What I tried</a></header>
 <div class="facts"><div><strong>5</strong><span>check types: completeness, uniqueness, validity, freshness, volume</span></div><div><strong>3</strong><span>severity levels: warn, fail, critical</span></div><div><strong>3</strong><span>exit codes, so a scheduler can react</span></div><div><strong>12</strong><span>assertions in an end-to-end test on dirty data</span></div></div>
-<dl class="par cs-summary"><div><dt>Problem</dt><dd>Missing values, duplicates and stalled loads can sit unnoticed in a database, and a script that only prints its findings leaves no history.</dd></div><div><dt>My role</dt><dd>My own project, written outside work: the design, the code and its end-to-end test.</dd></div><div class="res"><dt>Result</dt><dd>The end-to-end test passes on SQLite with deliberately dirty data. It is written for PostgreSQL but has not been tested on it.</dd></div><div><dt>Stack</dt><dd>Python, SQLAlchemy, YAML, Click, PostgreSQL (target), SQLite (tests)</dd></div></dl>
 <div class="cs-body">
 <section class="sec"><h2>Business problem</h2><div class="t">
 <p>A table can be wrong in quiet ways: a required field is empty, a key appears twice, a status is not one of the allowed values, or an upstream load simply stops. Checking by hand does not scale, and one-off scripts leave no record of what was checked or when.</p>
@@ -98,7 +98,7 @@
 <p>Only SQLite has been tested, so the PostgreSQL-specific parts are unproven and running it there is the next step. The test covers the volume check on a normal day, not on an anomaly. Later additions could include detecting schema changes and checking references between tables.</p>
 </div></section>
 </div>
-<div class="next"><div><div class="lbl">Next case study</div><a class="big" href="/projects/conversation-intelligence-platform/">Conversation Intelligence Platform</a></div><a class="btn" href="/projects/">&larr; All projects</a></div>
+<div class="next"><div><div class="lbl">Next case study</div><a class="big" href="/projects/small-model-quality-review/">Testing a Small Model for Quality Review</a></div><a class="btn" href="/projects/">&larr; All projects</a></div>
 </div>
 </article>
 

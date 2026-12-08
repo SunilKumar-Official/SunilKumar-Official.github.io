@@ -10,7 +10,7 @@ if str(ROOT) not in sys.path:
 from tools import generate_pages
 
 
-CASE_STUDIES = ("workforce-planning-platform", "daily-kpi-email-report", "kpi-scoring-pipeline", "customer-support-data-platform", "data-quality-checks-pipeline", "conversation-intelligence-platform", "small-model-quality-review")  # in "next case study" order
+CASE_STUDIES = ("workforce-planning-platform", "kpi-scoring-pipeline", "customer-support-data-platform", "conversation-intelligence-platform", "daily-kpi-email-report", "data-quality-checks-pipeline", "small-model-quality-review")
 
 
 class GeneratePagesTests(unittest.TestCase):
@@ -52,8 +52,8 @@ class GeneratePagesTests(unittest.TestCase):
         # Checking the distinctive opening words, not the full sentence with its
         # apostrophe, since that character may or may not be HTML-escaped depending
         # on how the fragment is authored — this assertion is robust to either.
-        self.assertIn("I didn", about)
-        self.assertIn("large-scale data management", about)
+        self.assertIn("How I work", about)
+        self.assertIn("Large-scale data management", about)
 
     def test_nav_marks_contact_active_on_the_contact_page(self):
         contact = self.page("contact")
@@ -91,13 +91,11 @@ class GeneratePagesTests(unittest.TestCase):
                              "<h2>Limitations &amp; what's next</h2>"):
                 self.assertIn(heading, page, f"{slug} is missing the '{heading}' section")
 
-    def test_each_case_study_opens_with_a_problem_role_result_stack_summary(self):
+    def test_case_studies_do_not_repeat_themselves(self):
         for slug in CASE_STUDIES:
             page = self.page(f"projects/{slug}")
-            summary = page.split('class="par cs-summary"')[1].split("</dl>")[0]
-            for label in ("Problem", "My role", "Result", "Stack"):
-                self.assertIn(f"<dt>{label}</dt>", summary)
-            self.assertLess(page.index("cs-summary"), page.index('class="cs-body"'))
+            self.assertNotIn("cs-summary", page)
+            self.assertEqual(page.count("&larr; All projects"), 1, slug)
 
     def test_next_case_study_links_form_one_loop(self):
         for slug, following in zip(CASE_STUDIES, CASE_STUDIES[1:] + CASE_STUDIES[:1]):
