@@ -148,7 +148,7 @@ class GeneratePagesTests(unittest.TestCase):
     def test_og_tags_are_present_and_url_is_per_route(self):
         home = self.page("")
         about = self.page("about")
-        self.assertIn('property="og:title" content="Sunil Kumar | Business Intelligence & Data Solutions Specialist"', home)
+        self.assertIn('property="og:title" content="Sunil Kumar | Business Analysis · BI · Data Engineering"', home)
         self.assertIn('property="og:title" content="About | Sunil Kumar"', about)
         self.assertIn('property="og:url" content="https://sunilkumar-official.github.io/"', home)
         self.assertIn('property="og:url" content="https://sunilkumar-official.github.io/about/"', about)
@@ -201,7 +201,7 @@ class GeneratePagesTests(unittest.TestCase):
             page = self.page(route)
             self.assertIn('href="/assets/favicon.svg?v=3"', page)
             self.assertIn('href="/assets/apple-touch-icon.png?v=3"', page)
-            self.assertIn("assets/og-image.png?v=6", page)
+            self.assertIn("assets/og-image.png?v=7", page)
             self.assertNotIn("data:image/svg+xml", page)  # the old inline red "SK" icon is gone
 
     def test_every_page_links_to_the_resume_pdf(self):

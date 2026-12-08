@@ -13,8 +13,8 @@ CONTENT = ROOT / "_content"
 # route "" is the site root (writes to index.html, not a subfolder).
 PAGES = [
     ("", "home.html",
-     "Sunil Kumar | Business Intelligence & Data Solutions Specialist",
-     "Sunil Kumar, Business Intelligence & Data Solutions Specialist. Operational understanding, analytics and data engineering for reliable data solutions."),
+     "Sunil Kumar | Business Analysis · BI · Data Engineering",
+     "Sunil Kumar: Business Analysis, BI and Data Engineering. Operational understanding, analytics and data engineering for reliable data solutions."),
     ("about", "about.html",
      "About | Sunil Kumar",
      "How Sunil Kumar works with data, and where Sunil is headed next."),
