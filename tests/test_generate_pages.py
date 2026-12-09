@@ -157,11 +157,11 @@ class GeneratePagesTests(unittest.TestCase):
         self.assertNotIn("Open to Team Lead", home)
 
     def test_experience_titles_match_the_resume_wording(self):
-        home = self.page("experience")
-        self.assertIn("Real-time analyst", home)
-        self.assertIn("Business intelligence", home)
+        journey = self.page("experience")
+        self.assertIn("Real-time analyst", journey)
+        self.assertIn("Business intelligence", journey)
         self.assertIn("Associate Real Time Analyst", self.page("experience"))
-        self.assertNotIn("Workforce Management Analyst", home)
+        self.assertNotIn("Workforce Management Analyst", journey)
 
     def test_twelve_routes_are_defined(self):
         self.assertEqual(len(generate_pages.PAGES), 12)
@@ -188,7 +188,7 @@ class GeneratePagesTests(unittest.TestCase):
     def test_work_and_journey_titles(self):
         self.assertIn("<title>Work | Sunil Kumar</title>", self.page("projects"))
         self.assertIn("<title>Journey | Sunil Kumar</title>", self.page("experience"))
-        self.assertNotIn("Business Analysis · BI · Data Engineering", self.page("about"))  # shell meta updated
+        self.assertIn('"jobTitle":"Problem solver · Data and AI"', self.page("about"))  # JSON-LD updated; og:image:alt still describes the current image
 
     def test_every_page_has_skip_link_and_an_accessible_menu_button(self):
         for route, _fragment, _title, _desc in generate_pages.PAGES:
