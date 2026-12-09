@@ -55,6 +55,16 @@ class GeneratePagesTests(unittest.TestCase):
         self.assertIn("How I work", about)
         self.assertIn("Large-scale data management", about)
 
+    def test_no_page_says_open_to_roles(self):
+        for route, *_ in generate_pages.PAGES:
+            self.assertNotIn("Open to Team Lead", self.page(route), route or "(root)")
+
+    def test_about_frames_directions_as_current_interests(self):
+        about = self.page("about")
+        self.assertIn("What I&rsquo;m drawn to now", about)
+        self.assertNotIn("Two directions", about)
+        self.assertIn("I solve problems", about)
+
     def test_nav_marks_contact_active_on_the_contact_page(self):
         contact = self.page("contact")
         self.assertIn('href="/contact/" class="on"', contact)
