@@ -1,57 +1,65 @@
 <div class="wrap">
   <header class="hdr">
-    <div class="lbl">Projects<u></u>Case studies</div>
-    <h1>Selected work</h1>
-    <p class="lede">Real systems, from raw data to decisions. Open a case study for the problem, my part, and what changed.</p>
+    <div class="lbl">Work<u></u>Problems solved</div>
+    <h1>Problems solved</h1>
+    <p class="lede">Each case study starts with the problem, then what I did and what changed. The tools come last.</p>
   </header>
 
-  <h2 class="skip-h">Case studies</h2>
+  <h2 class="lbl">Data nobody trusted</h2>
   <div class="cards3">
-    <a class="card" href="/projects/workforce-planning-platform/">
-      <div class="t"><span>01</span><span>Workforce management</span></div>
-      <h3>Workforce Management Platform</h3>
-      <p>One workflow for teams that work differently: forecast, rosters, approval and monitoring. Forecasting is live in production.</p>
-      <div class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>LightGBM</span></div>
-      <div class="go">Read case study <b>&rarr;</b></div>
-    </a>
-    <a class="card" href="/projects/kpi-scoring-pipeline/">
-      <div class="t"><span>02</span><span>Automation</span></div>
-      <h3>KPI Scoring Pipeline</h3>
-      <p>One scoring method for operational teams, with the monthly calculation automated and people reviewing the results.</p>
-      <div class="tags"><span>SQL</span><span>Python</span><span>Redshift</span><span>pandas</span><span>Docs</span></div>
-      <div class="go">Read case study <b>&rarr;</b></div>
-    </a>
     <a class="card" href="/projects/customer-support-data-platform/">
-      <div class="t"><span>03</span><span>Data pipeline</span></div>
-      <h3>Customer Support Data Platform</h3>
+      <div class="t"><span>01</span><span>Customer Support Data Platform</span></div>
+      <h3>Months of support data, silently missing</h3>
       <p>Turns 180,000+ support chats into clean, queryable tables, with monitoring that escalates until someone acts. Closed a months-long silent coverage gap.</p>
       <div class="tags"><span>Python</span><span>SQL</span><span>Dagster</span><span>Docs</span></div>
       <div class="go">Read case study <b>&rarr;</b></div>
     </a>
-    <a class="card" href="/projects/conversation-intelligence-platform/">
-      <div class="t"><span>04</span><span>Data &amp; AI</span></div>
-      <h3>Conversation Intelligence Platform</h3>
-      <p>Chose an LLM by testing consistency, not just accuracy, then validated it against human reviewers: 92&ndash;96.5% exact agreement. Scored 3,500+ production conversations.</p>
-      <div class="tags"><span>Python</span><span>Local LLM</span><span>Docs</span></div>
-      <div class="go">Read case study <b>&rarr;</b></div>
-    </a>
-    <a class="card" href="/projects/daily-kpi-email-report/">
-      <div class="t"><span>05</span><span>Reporting automation</span></div>
-      <h3>Daily KPI Email Report</h3>
-      <p>Turns the previous day's agent status and call logs into one email: six KPIs, hourly charts and the points that need attention.</p>
-      <div class="tags"><span>Python</span><span>SQL</span><span>matplotlib</span><span>Jinja2</span></div>
-      <div class="go">Read case study <b>&rarr;</b></div>
-    </a>
     <a class="card" href="/projects/data-quality-checks-pipeline/">
-      <div class="t"><span>06</span><span>Data quality</span></div>
-      <h3>Data Quality Checks Pipeline</h3>
+      <div class="t"><span>02</span><span>Data Quality Checks Pipeline</span></div>
+      <h3>Bad data reaching reports before anyone notices</h3>
       <p>A personal project: data quality rules in a config file, a stored history of results and a failing exit code when data drifts. Tested on SQLite.</p>
       <div class="tags"><span>Python</span><span>SQLAlchemy</span><span>YAML</span></div>
       <div class="go">Read case study <b>&rarr;</b></div>
     </a>
+  </div>
+
+  <h2 class="lbl">Work done by hand</h2>
+  <div class="cards3">
+    <a class="card" href="/projects/kpi-scoring-pipeline/">
+      <div class="t"><span>03</span><span>KPI Scoring Pipeline</span></div>
+      <h3>Every team scored performance its own way</h3>
+      <p>One scoring method for operational teams, with the monthly calculation automated and people reviewing the results.</p>
+      <div class="tags"><span>SQL</span><span>Python</span><span>Redshift</span><span>pandas</span><span>Docs</span></div>
+      <div class="go">Read case study <b>&rarr;</b></div>
+    </a>
+    <a class="card" href="/projects/workforce-planning-platform/">
+      <div class="t"><span>04</span><span>Workforce Management Platform</span></div>
+      <h3>Teams the workforce software didn&rsquo;t fit</h3>
+      <p>One workflow for teams that work differently: forecast, rosters, approval and monitoring. Forecasting is live in production.</p>
+      <div class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>LightGBM</span></div>
+      <div class="go">Read case study <b>&rarr;</b></div>
+    </a>
+    <a class="card" href="/projects/daily-kpi-email-report/">
+      <div class="t"><span>05</span><span>Daily KPI Email Report</span></div>
+      <h3>Yesterday&rsquo;s numbers, without the morning assembly</h3>
+      <p>Turns the previous day's agent status and call logs into one email: six KPIs, hourly charts and the points that need attention.</p>
+      <div class="tags"><span>Python</span><span>SQL</span><span>matplotlib</span><span>Jinja2</span></div>
+      <div class="go">Read case study <b>&rarr;</b></div>
+    </a>
+  </div>
+
+  <h2 class="lbl">Responsible AI integration</h2>
+  <div class="cards3">
+    <a class="card" href="/projects/conversation-intelligence-platform/">
+      <div class="t"><span>06</span><span>Conversation Intelligence Platform</span></div>
+      <h3>Can AI judge a conversation the way people do?</h3>
+      <p>Chose an LLM by testing consistency, not just accuracy, then validated it against human reviewers: 92&ndash;96.5% exact agreement. Scored 3,500+ production conversations.</p>
+      <div class="tags"><span>Python</span><span>Local LLM</span><span>Docs</span></div>
+      <div class="go">Read case study <b>&rarr;</b></div>
+    </a>
     <a class="card" href="/projects/small-model-quality-review/">
-      <div class="t"><span>07</span><span>Model evaluation</span></div>
-      <h3>Testing a Small Model for Quality Review</h3>
+      <div class="t"><span>07</span><span>Testing a Small Model for Quality Review</span></div>
+      <h3>Could a small model learn how reviewers judge empathy?</h3>
       <p>Tested whether a small model could learn how reviewers judge empathy. It could not, and I recommended against it.</p>
       <div class="tags"><span>Python</span><span>Laya</span></div>
       <div class="go">Read case study <b>&rarr;</b></div>

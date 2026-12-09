@@ -95,7 +95,16 @@ class GeneratePagesTests(unittest.TestCase):
         for slug in CASE_STUDIES:
             page = self.page(f"projects/{slug}")
             self.assertNotIn("cs-summary", page)
-            self.assertEqual(page.count("&larr; All projects"), 1, slug)
+            self.assertEqual(page.count("&larr; All work"), 1, slug)
+
+    def test_work_is_grouped_by_problem(self):
+        work = self.page("projects")
+        groups = ["Data nobody trusted", "Work done by hand", "Responsible AI integration"]
+        positions = [work.index(g) for g in groups]
+        self.assertEqual(positions, sorted(positions))
+        ai = work[work.index("Responsible AI integration"):]
+        self.assertIn('href="/projects/conversation-intelligence-platform/"', ai)
+        self.assertIn('href="/projects/small-model-quality-review/"', ai)
 
     def test_next_case_study_links_form_one_loop(self):
         for slug, following in zip(CASE_STUDIES, CASE_STUDIES[1:] + CASE_STUDIES[:1]):
