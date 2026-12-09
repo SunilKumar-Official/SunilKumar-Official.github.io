@@ -13,8 +13,8 @@ CONTENT = ROOT / "_content"
 # route "" is the site root (writes to index.html, not a subfolder).
 PAGES = [
     ("", "home.html",
-     "Sunil Kumar | Business Analysis · BI · Data Engineering",
-     "Sunil Kumar: Business Analysis, BI and Data Engineering. Operational understanding, analytics and data engineering for reliable data solutions."),
+     "Sunil Kumar | Problem solver · Data and AI",
+     "Sunil Kumar solves problems, whatever the field. A portfolio of problems solved with data and AI, and the journey behind it."),
     ("about", "about.html",
      "About | Sunil Kumar",
      "How Sunil Kumar works with data, and where Sunil is headed next."),
@@ -22,11 +22,11 @@ PAGES = [
      "Contact | Sunil Kumar",
      "Get in touch with Sunil Kumar on LinkedIn or GitHub."),
     ("experience", "experience.html",
-     "Experience | Sunil Kumar",
-     "Sunil Kumar's career progression from customer service through Business Intelligence."),
+     "Journey | Sunil Kumar",
+     "Sunil Kumar's journey from customer service to data platforms, told through the problems along the way."),
     ("projects", "projects-index.html",
-     "Projects | Sunil Kumar",
-     "BI and data engineering case studies and projects by Sunil Kumar."),
+     "Work | Sunil Kumar",
+     "Problems Sunil Kumar has solved: untrusted data, work done by hand, and responsible AI integration."),
     ("projects/workforce-planning-platform", "case-studies/workforce-planning-platform.html",
      "Workforce Management Platform | Sunil Kumar",
      "Case study: a workforce management demo on synthetic data and a forecasting service in production."),
@@ -63,9 +63,9 @@ CHAPTERS = {
 
 # Primary navigation. Home is reached through the wordmark, so it is not listed here.
 NAV_ITEMS = [
+    ("projects", "Work"),
+    ("experience", "Journey"),
     ("about", "About"),
-    ("experience", "Experience"),
-    ("projects", "Projects"),
     ("contact", "Contact"),
 ]
 

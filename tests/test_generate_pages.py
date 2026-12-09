@@ -148,7 +148,7 @@ class GeneratePagesTests(unittest.TestCase):
     def test_og_tags_are_present_and_url_is_per_route(self):
         home = self.page("")
         about = self.page("about")
-        self.assertIn('property="og:title" content="Sunil Kumar | Business Analysis · BI · Data Engineering"', home)
+        self.assertIn('property="og:title" content="Sunil Kumar | Problem solver · Data and AI"', home)
         self.assertIn('property="og:title" content="About | Sunil Kumar"', about)
         self.assertIn('property="og:url" content="https://sunilkumar-official.github.io/"', home)
         self.assertIn('property="og:url" content="https://sunilkumar-official.github.io/about/"', about)
@@ -156,12 +156,18 @@ class GeneratePagesTests(unittest.TestCase):
         about_url_line = [l for l in about.splitlines() if 'property="og:url"' in l][0]
         self.assertNotEqual(home_url_line, about_url_line)
 
-    def test_primary_nav_has_exactly_four_items_and_excludes_testimonials_and_posts(self):
-        self.assertEqual(len(generate_pages.NAV_ITEMS), 4)
-        nav_routes = [route for route, _label in generate_pages.NAV_ITEMS]
-        self.assertEqual(nav_routes, ["about", "experience", "projects", "contact"])
-        self.assertNotIn("testimonials", nav_routes)
-        self.assertNotIn("posts", nav_routes)
+    def test_primary_nav_is_work_journey_about_contact(self):
+        self.assertEqual(generate_pages.NAV_ITEMS,
+                         [("projects", "Work"), ("experience", "Journey"), ("about", "About"), ("contact", "Contact")])
+        nav = self.page("about").split('<nav class="site-nav"')[1].split("</nav>")[0]
+        self.assertIn('>Work</a>', nav)
+        self.assertIn('>Journey</a>', nav)
+        self.assertNotIn("Resume", nav)  # resume lives in the footer and on Contact, not the header
+
+    def test_work_and_journey_titles(self):
+        self.assertIn("<title>Work | Sunil Kumar</title>", self.page("projects"))
+        self.assertIn("<title>Journey | Sunil Kumar</title>", self.page("experience"))
+        self.assertNotIn("Business Analysis · BI · Data Engineering", self.page("about"))  # shell meta updated
 
     def test_every_page_has_skip_link_and_an_accessible_menu_button(self):
         for route, _fragment, _title, _desc in generate_pages.PAGES:
@@ -211,7 +217,7 @@ class GeneratePagesTests(unittest.TestCase):
 
     def test_rail_dots_are_one_per_main_page_and_ring_the_current_one(self):
         import re
-        expected = {"": "Home", "about": "About", "experience": "Experience", "projects": "Projects", "contact": "Contact"}
+        expected = {"": "Home", "projects": "Work", "experience": "Journey", "about": "About", "contact": "Contact"}
         for route, section in [("", ""), ("about", "about"), ("experience", "experience"), ("projects", "projects"),
                                ("projects/kpi-scoring-pipeline", "projects"), ("contact", "contact")]:
             rail = self.page(route).split('<nav class="rail"')[1].split("</nav>")[0]
