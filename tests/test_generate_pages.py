@@ -39,7 +39,7 @@ class GeneratePagesTests(unittest.TestCase):
         self.assertIn('<body class="home">', home)    # Home gets the full-bleed hero layout
         self.assertIn("I didn&rsquo;t<br>start in<br>data.", home)  # content fragment included
         self.assertIn("Business Analysis &middot; BI &middot; Data Engineering", home)
-        self.assertIn("Read the story", home)
+        self.assertIn("Read the journey", home)
         self.assertIn("Insight, engineered.", home)
         self.assertIn("Sunil Kumar", home)             # wordmark present
         # Home is reached through the wordmark, so no primary nav item is marked active.
@@ -136,7 +136,7 @@ class GeneratePagesTests(unittest.TestCase):
             self.assertIn("Open to Team Lead, Data Engineer and Senior Business Analyst roles.", self.page(route))
 
     def test_experience_titles_match_the_resume_wording(self):
-        home = self.page("")
+        home = self.page("experience")
         self.assertIn("Real-time analyst", home)
         self.assertIn("Business intelligence", home)
         self.assertIn("Associate Real Time Analyst", self.page("experience"))
@@ -184,12 +184,27 @@ class GeneratePagesTests(unittest.TestCase):
                      'href="/assets/Sunil-Kumar-Resume.pdf"'):
             self.assertIn(href, menu)
 
-    def test_story_and_case_studies_link_to_each_other(self):
-        home = self.page("")
+    def test_journey_and_case_studies_link_to_each_other(self):
+        journey = self.page("experience")
         for slug, (anchor, _) in generate_pages.CHAPTERS.items():
-            self.assertIn(f'href="/projects/{slug}/"', home)
-            self.assertIn(f'id="{anchor}"', home)
-            self.assertIn(f'href="/#{anchor}"', self.page(f"projects/{slug}"))
+            self.assertIn(f'href="/projects/{slug}/"', journey)
+            self.assertIn(f'id="{anchor}"', journey)
+            self.assertIn(f'href="/experience/#{anchor}"', self.page(f"projects/{slug}"))
+            self.assertIn("Part of my journey", self.page(f"projects/{slug}"))
+
+    def test_journey_has_the_full_story_then_the_full_history(self):
+        journey = self.page("experience")
+        for anchor in ("listening", "system", "why", "time", "judgement", "next", "independent"):
+            self.assertIn(f'id="{anchor}"', journey)
+        self.assertIn("The cab to the airport", journey)
+        self.assertLess(journey.index('id="independent"'), journey.index('id="careerTimeline"'))
+        self.assertIn('<script src="/assets/story.js" defer></script>', journey)
+
+    def test_home_keeps_only_a_short_journey(self):
+        home = self.page("")
+        self.assertNotIn("The cab to the airport", home)
+        for anchor in ("listening", "system", "why", "time", "judgement", "next", "independent"):
+            self.assertIn(f'href="/experience/#{anchor}"', home)
 
     def test_body_class_marks_home_and_each_section(self):
         self.assertEqual(generate_pages.body_class(""), "home")

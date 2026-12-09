@@ -50,7 +50,7 @@ PAGES = [
      "Case study: testing whether a small model could learn human quality review judgments, and recommending against it."),
 ]
 
-# Which chapter of the home-page story each case study supports.
+# Which chapter of the Journey page each case study supports.
 CHAPTERS = {
     "customer-support-data-platform": ("why", "Asking why"),
     "conversation-intelligence-platform": ("why", "Asking why"),
@@ -110,7 +110,7 @@ def render(shell, footer, route, fragment, title, description, noindex=False):
     content = read(CONTENT / fragment)
     chapter = CHAPTERS.get(route.removeprefix("projects/"))
     if chapter:
-        link = f'<a class="chapter-link" href="/#{chapter[0]}">&larr; Part of my story: {chapter[1]}</a>'
+        link = f'<a class="chapter-link" href="/experience/#{chapter[0]}">&larr; Part of my journey: {chapter[1]}</a>'
         content = content.replace("</header>", link + "</header>", 1)
     url = f"{SITE}{route}/" if route else SITE
     page = (
