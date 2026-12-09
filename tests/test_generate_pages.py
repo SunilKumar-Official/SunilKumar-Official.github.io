@@ -37,8 +37,8 @@ class GeneratePagesTests(unittest.TestCase):
         self.assertIn('<link rel="stylesheet" href="/assets/site.css">', home)
         self.assertIn('href="/about/"', home)         # nav link present
         self.assertIn('<body class="home">', home)    # Home gets the full-bleed hero layout
-        self.assertIn("I didn&rsquo;t<br>start in<br>data.", home)  # content fragment included
-        self.assertIn("Business Analysis &middot; BI &middot; Data Engineering", home)
+        self.assertIn("I solve<br>problems.", home)  # content fragment included
+        self.assertIn("Any field &middot; Any tool", home)
         self.assertIn("Read the journey", home)
         self.assertIn("Insight, engineered.", home)
         self.assertIn("Sunil Kumar", home)             # wordmark present
@@ -131,9 +131,11 @@ class GeneratePagesTests(unittest.TestCase):
         self.assertNotIn('rel="canonical"', page404)
         self.assertIn("That page isn't here.", page404)
 
-    def test_home_and_contact_say_which_roles_sunil_is_open_to(self):
-        for route in ("", "contact"):
-            self.assertIn("Open to Team Lead, Data Engineer and Senior Business Analyst roles.", self.page(route))
+    def test_home_leads_with_problems_solved(self):
+        home = self.page("")
+        self.assertIn("Problems solved", home)
+        self.assertIn("Have a problem worth solving?", home)
+        self.assertNotIn("Open to Team Lead", home)
 
     def test_experience_titles_match_the_resume_wording(self):
         home = self.page("experience")
