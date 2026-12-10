@@ -156,6 +156,14 @@ class GeneratePagesTests(unittest.TestCase):
         self.assertIn("Have a problem worth solving?", home)
         self.assertNotIn("Open to Team Lead", home)
 
+    def test_home_contact_and_journey_say_leadership_role_first_independent_work_alongside(self):
+        line = "Open to a leadership role in a company, and taking on independent work alongside it."
+        for route in ("", "contact"):
+            self.assertIn(line, self.page(route), route or "(root)")
+        journey = self.page("experience")
+        self.assertIn("A leadership role, with independent work alongside", journey)
+        self.assertNotIn("left my role to work independently", journey)
+
     def test_experience_titles_match_the_resume_wording(self):
         journey = self.page("experience")
         self.assertIn("Real-time analyst", journey)
