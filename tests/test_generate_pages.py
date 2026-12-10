@@ -258,7 +258,7 @@ class GeneratePagesTests(unittest.TestCase):
             page = self.page(route)
             self.assertIn('href="/assets/favicon.svg?v=3"', page)
             self.assertIn('href="/assets/apple-touch-icon.png?v=3"', page)
-            self.assertIn("assets/og-image.png?v=7", page)
+            self.assertIn("assets/og-image.png?v=8", page)
             self.assertNotIn("data:image/svg+xml", page)  # the old inline red "SK" icon is gone
 
     def test_every_page_links_to_the_resume_pdf(self):
