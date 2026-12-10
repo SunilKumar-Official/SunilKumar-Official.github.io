@@ -418,3 +418,5 @@ body.home .site-head{position:absolute;left:0;right:0;top:0}
 .story .ev strong{color:var(--white);font-weight:600}.story .ev a:hover strong{color:var(--accent)}
 .cs-hdr .chapter-link{grid-column:1/13;margin-top:18px;font-size:13px;letter-spacing:.08em;color:var(--mid)}
 @media (max-width:760px){.story .ch{grid-template-columns:minmax(0,1fr);gap:14px;padding:52px 0}.story .ev a{grid-template-columns:minmax(0,1fr) 20px}.story .ev a span{grid-row:2}.story .strip{grid-template-columns:minmax(0,1fr)}.story .facts{grid-template-columns:1fr 1fr;gap:20px}.story .facts b{font-size:26px}.story .mini{grid-template-columns:minmax(0,1fr)}}
+.story .chapters{scrollbar-width:none}.story .chapters::-webkit-scrollbar{display:none}
+.page-projects h2.lbl{margin:0 0 20px;color:var(--white)}
