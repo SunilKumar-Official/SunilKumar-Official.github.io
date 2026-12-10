@@ -153,7 +153,7 @@ class GeneratePagesTests(unittest.TestCase):
     def test_home_leads_with_problems_solved(self):
         home = self.page("")
         self.assertIn("Problems solved", home)
-        self.assertIn("Have a problem worth solving?", home)
+        self.assertIn("or have a problem worth solving?", home)
         self.assertNotIn("Open to Team Lead", home)
 
     def test_home_contact_and_journey_say_leadership_role_first_independent_work_alongside(self):
@@ -161,8 +161,15 @@ class GeneratePagesTests(unittest.TestCase):
         for route in ("", "contact"):
             self.assertIn(line, self.page(route), route or "(root)")
         journey = self.page("experience")
-        self.assertIn("A leadership role, with independent work alongside", journey)
-        self.assertNotIn("left my role to work independently", journey)
+        self.assertIn("That is what I am looking for now: a leadership role in a company", journey)
+        self.assertNotIn('id="independent"', journey)  # merged into chapter 06
+        self.assertEqual(journey.count("I still want to stay close to the work"), 1)
+
+    def test_contact_about_and_home_speak_to_employers_and_clients(self):
+        self.assertIn("Hiring a leader, or have a problem worth solving?", self.page(""))
+        self.assertIn("Let&rsquo;s talk.", self.page("contact"))
+        self.assertIn("Whether you are hiring or have a problem worth solving", self.page("contact"))
+        self.assertIn("<dt>Looking for</dt>", self.page("about"))
 
     def test_experience_titles_match_the_resume_wording(self):
         journey = self.page("experience")
@@ -223,16 +230,16 @@ class GeneratePagesTests(unittest.TestCase):
 
     def test_journey_has_the_full_story_then_the_full_history(self):
         journey = self.page("experience")
-        for anchor in ("listening", "system", "why", "time", "judgement", "next", "independent"):
+        for anchor in ("listening", "system", "why", "time", "judgement", "next"):
             self.assertIn(f'id="{anchor}"', journey)
         self.assertIn("The cab to the airport", journey)
-        self.assertLess(journey.index('id="independent"'), journey.index('id="careerTimeline"'))
+        self.assertLess(journey.index('id="next"'), journey.index('id="careerTimeline"'))
         self.assertIn('<script src="/assets/story.js" defer></script>', journey)
 
     def test_home_keeps_only_a_short_journey(self):
         home = self.page("")
         self.assertNotIn("The cab to the airport", home)
-        for anchor in ("listening", "system", "why", "time", "judgement", "next", "independent"):
+        for anchor in ("listening", "system", "why", "time", "judgement", "next"):
             self.assertIn(f'href="/experience/#{anchor}"', home)
 
     def test_body_class_marks_home_and_each_section(self):
