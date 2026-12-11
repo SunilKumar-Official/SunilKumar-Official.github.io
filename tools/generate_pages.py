@@ -105,6 +105,27 @@ def body_class(route):
 
 SITE = "https://sunilkumar-official.github.io/"
 
+# Visitor tracking (GoatCounter: no cookies). Set this to the site code from goatcounter.com
+# (the "xyz" in xyz.goatcounter.com) to switch tracking on; leave it empty to turn it off.
+GOATCOUNTER_CODE = ""
+
+# Outreach links carry ?ref=<person>. The canonical link would otherwise make GoatCounter record
+# the bare path, so the path is set here: the ref is kept for the rest of the visit, which shows
+# every page that person opened. Only letters, digits and dashes are kept, at most 60 characters.
+ANALYTICS = """<script>
+window.goatcounter = {path: function () {
+  var r = (new URLSearchParams(location.search).get('ref') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+  try { if (r) { sessionStorage.setItem('gc_ref', r); } else { r = sessionStorage.getItem('gc_ref') || ''; } } catch (e) {}
+  return location.pathname + (r ? '?ref=' + r : '');
+}};
+</script>
+<script data-goatcounter="https://{code}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+"""
+
+
+def analytics_html():
+    return ANALYTICS.replace("{code}", GOATCOUNTER_CODE) if GOATCOUNTER_CODE else ""
+
 
 def render(shell, footer, route, fragment, title, description, noindex=False):
     content = read(CONTENT / fragment)
@@ -124,6 +145,7 @@ def render(shell, footer, route, fragment, title, description, noindex=False):
         .replace("{{MENU_LINKS}}", nav_html(route, [("", "Home")] + NAV_ITEMS))
         .replace("{{CONTENT}}", content)
         .replace("{{FOOTER}}", footer)
+        .replace("{{ANALYTICS}}", analytics_html())
     )
     if noindex:  # the 404 page must not claim to be a canonical, indexable URL
         page = page.replace(f'<link rel="canonical" href="{url}">', '<meta name="robots" content="noindex">')

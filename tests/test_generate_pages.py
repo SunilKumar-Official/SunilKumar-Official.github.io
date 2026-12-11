@@ -307,6 +307,24 @@ class GeneratePagesTests(unittest.TestCase):
         for route, _fragment, title, _desc in generate_pages.PAGES:
             self.assertIn(f"<title>{title}</title>", self.page(route))
 
+    def test_visitor_tracking_is_off_until_a_goatcounter_code_is_set(self):
+        shell = generate_pages.read(generate_pages.TEMPLATES / "page_shell.html")
+        footer = generate_pages.read(generate_pages.TEMPLATES / "footer.html")
+        original = generate_pages.GOATCOUNTER_CODE
+        self.addCleanup(setattr, generate_pages, "GOATCOUNTER_CODE", original)
+
+        generate_pages.GOATCOUNTER_CODE = ""
+        page = generate_pages.render(shell, footer, "about", "about.html", "t", "d")
+        self.assertNotIn("goatcounter", page)
+        self.assertNotIn("{{ANALYTICS}}", page)
+
+        generate_pages.GOATCOUNTER_CODE = "example"
+        page = generate_pages.render(shell, footer, "about", "about.html", "t", "d")
+        self.assertIn('data-goatcounter="https://example.goatcounter.com/count"', page)
+        self.assertIn("gc_ref", page)  # a ?ref= tag from an outreach link is kept for the whole visit
+        # the path callback must be defined before count.js loads
+        self.assertLess(page.index("window.goatcounter"), page.index("gc.zgo.at/count.js"))
+
     def test_committed_site_matches_fresh_generator_output(self):
         for route, _fragment, _title, _desc in generate_pages.PAGES:
             committed_dir = generate_pages.ROOT / route if route else generate_pages.ROOT
