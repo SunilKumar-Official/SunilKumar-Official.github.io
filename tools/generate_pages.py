@@ -107,7 +107,7 @@ SITE = "https://sunilkumar-official.github.io/"
 
 # Visitor tracking (GoatCounter: no cookies). Set this to the site code from goatcounter.com
 # (the "xyz" in xyz.goatcounter.com) to switch tracking on; leave it empty to turn it off.
-GOATCOUNTER_CODE = ""
+GOATCOUNTER_CODE = "sunilkumar"
 
 # Outreach links carry ?ref=<person>. The canonical link would otherwise make GoatCounter record
 # the bare path, so the path is set here: the ref is kept for the rest of the visit, which shows

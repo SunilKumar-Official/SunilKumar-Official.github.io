@@ -128,5 +128,13 @@
   window.addEventListener('resize', function(){ if (window.innerWidth > 1024 && !sheet.hidden) setOpen(false); });
 })();
 </script>
+<script>
+window.goatcounter = {path: function () {
+  var r = (new URLSearchParams(location.search).get('ref') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+  try { if (r) { sessionStorage.setItem('gc_ref', r); } else { r = sessionStorage.getItem('gc_ref') || ''; } } catch (e) {}
+  return location.pathname + (r ? '?ref=' + r : '');
+}};
+</script>
+<script data-goatcounter="https://sunilkumar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
